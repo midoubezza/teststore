@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOÎTE D'EMBALLAGE | علب التغليف وكراتين الشحن الاحترافية</title>
+
+  <!-- Google Fonts: Cairo, IBM Plex Sans Arabic & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            outerframe: '#C4D7CC',      // Soft mint outer background matching layout
+            canvas: '#F5F8F6',          // Crisp white-mint showcase container
+            pedestal: '#EAEEEB',        // Clean studio pedestal surface
+            charcoal: '#2A2D2B',        // Deep charcoal matching hexagonal emblem
+            limearrow: '#C5F065',       // Crisp lime accent arrow inside dark CTA circle
+            brandgreen: {
+              light: '#E3F5EA',
+              soft: '#58C483',
+              DEFAULT: '#2E9E5B',       // Exact emerald green from "BOÎTE" in logo
+              dark: '#217844'
+            },
+            kraft: {
+              light: '#E6CAA5',
+              warm: '#D8B282',
+              DEFAULT: '#C69B68',       // Authentic natural kraft cardboard
+              dark: '#A87C4F',
+              deep: '#7E5A36'
+            }
+          },
+          fontFamily: {
+            display: ['Cairo', 'Plus Jakarta Sans', 'sans-serif'],
+            sans: ['IBM Plex Sans Arabic', 'Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 25%, #FFFFFF 0%, #F9FAF8 60%, #F2F5F2 100%);
+      color: #2A2D2B;
+      overflow-x: hidden;
+    }
+
+    html[lang="fr"] body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html[lang="fr"] .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .font-display {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Clean full-screen white showcase container */
+    .showcase-canvas {
+      background: transparent;
+    }
+
+    /* Emerald green light sweep behind/across the kraft cartons (matching logo green) */
+    .brand-ribbon-sweep {
+      background: linear-gradient(
+        105deg,
+        rgba(46, 158, 91, 0) 0%,
+        rgba(46, 158, 91, 0.16) 30%,
+        rgba(88, 196, 131, 0.48) 50%,
+        rgba(46, 158, 91, 0.18) 70%,
+        rgba(46, 158, 91, 0) 100%
+      );
+      filter: blur(5px);
+    }
+
+    /* Product studio card hover micro-elevation */
+    .product-pedestal {
+      background-color: #EFF1EE;
+      border: 1px solid rgba(42, 45, 43, 0.05);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.28s ease;
+    }
+    .product-pedestal:hover {
+      transform: translateY(-4px);
+      background-color: #E8ECE7;
+      box-shadow: 0 14px 28px -10px rgba(42, 45, 43, 0.12);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E8EFEA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #9EB5A7;
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between selection:bg-brandgreen selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN FULL-SCREEN EDITORIAL SHOWCASE CONTAINER                           -->
+  <!-- ===================================================================== -->
+  <main class="showcase-canvas w-full max-w-[1320px] px-4 py-4 sm:px-8 sm:py-6 lg:px-12 lg:py-7 relative overflow-hidden">
+
+    <!-- 1. TOP NAVIGATION BAR -->
+    <header class="relative z-20 flex items-center justify-between gap-3 sm:gap-4">
+      
+      <!-- Brand Identity Lockup (Exact Vector Recreation of Uploaded Logo) -->
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <!-- Custom SVG Hexagonal Box Mark -->
+        <svg viewBox="0 0 100 108" class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" role="img" aria-label="Logo BOÎTE D'EMBALLAGE">
+          <path d="M50 6 L88 28 L88 46 M88 64 L88 80 L50 102 L12 80 L12 28 L50 6" fill="none" stroke="#2A2D2B" stroke-width="7.8" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M50 22 L73 35 L42 53 L73 71 L50 84 L27 71 L27 42" fill="none" stroke="#2A2D2B" stroke-width="7.8" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+        <div class="flex flex-col leading-none" dir="ltr">
+          <span class="font-display font-black text-lg sm:text-[21px] tracking-tight text-brandgreen leading-none">
+            BOÎTE
+          </span>
+          <span class="font-sans font-extrabold text-[9px] sm:text-[10px] tracking-[0.2em] text-charcoal mt-0.5">
+            D'EMBALLAGE
+          </span>
+          <span id="brand-ar-sub" class="text-[10px] font-bold text-kraft-dark mt-0.5 text-start" dir="rtl">
+            علب التغليف
+          </span>
+        </div>
+      </a>
+
+      <!-- Center Navigation Links with Active Dark Pill -->
+      <nav aria-label="Navigation" class="hidden md:flex items-center gap-1 lg:gap-2 bg-pedestal/85 backdrop-blur-xs px-2 py-1.5 rounded-full border border-charcoal/5">
+        <button id="nav-home" onclick="setActiveNav(this, 'hero-section')" class="nav-pill bg-charcoal text-white text-xs font-semibold px-4 py-1.5 rounded-full transition cursor-pointer">
+          الرئيسية
+        </button>
+        <button id="nav-products" onclick="setActiveNav(this, 'featured-section')" class="nav-pill text-charcoal/75 hover:text-charcoal text-xs font-semibold px-4 py-1.5 rounded-full transition cursor-pointer">
+          الكراتين
+        </button>
+        <button id="nav-custom" onclick="openBulkModal()" class="nav-pill text-charcoal/75 hover:text-charcoal text-xs font-semibold px-4 py-1.5 rounded-full transition cursor-pointer">
+          مقاس خاص
+        </button>
+        <button id="nav-about" onclick="scrollToSection('corporate-specs')" class="nav-pill text-charcoal/75 hover:text-charcoal text-xs font-semibold px-4 py-1.5 rounded-full transition cursor-pointer">
+          عن المصنع
+        </button>
+      </nav>
+
+      <!-- Utility Icons: Language Toggle (FR / عربي), Cart, Wishlist, Account -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Toggle Button -->
+        <button 
+          id="lang-toggle-btn"
+          onclick="toggleLanguage()"
+          class="inline-flex items-center gap-1.5 bg-white hover:bg-brandgreen hover:text-white text-charcoal border border-charcoal/15 text-xs font-extrabold px-3 py-1.5 rounded-full transition shadow-2xs cursor-pointer"
+          aria-label="Switch Language">
+          <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 000 18M12.5 3a17 17 0 010 18"/>
+          </svg>
+          <span id="lang-toggle-label">FR</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button onclick="toggleCart(true)" class="inline-flex items-center gap-1.5 bg-pedestal/80 hover:bg-pedestal px-3 py-1.5 rounded-full text-xs font-bold text-charcoal transition cursor-pointer" aria-label="Panier / السلة">
+          <svg class="w-4 h-4 text-kraft-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+          </svg>
+          <span><span id="nav-cart-label">السلة</span>(<span id="nav-cart-count" class="text-brandgreen">1</span>)</span>
+        </button>
+
+        <!-- Wishlist Button -->
+        <button onclick="showToast(t('wishlistToast', wishlist.size))" class="relative p-2 rounded-full bg-white border border-charcoal/10 text-charcoal/80 hover:text-brandgreen transition cursor-pointer" aria-label="Favoris / المفضلة">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+          <span id="wishlist-dot" class="hidden absolute top-1 end-1 w-2 h-2 rounded-full bg-brandgreen"></span>
+        </button>
+
+        <!-- B2B Account / Custom Order Button -->
+        <button onclick="openBulkModal()" class="w-8 h-8 rounded-full border border-charcoal/15 bg-white flex items-center justify-center text-charcoal/85 hover:bg-charcoal hover:text-white transition cursor-pointer" aria-label="Compte Pro / حساب الشركات">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. ASYMMETRIC EDITORIAL HERO SECTION -->
+    <section id="hero-section" class="relative mt-4 sm:mt-6 lg:mt-2 min-h-[430px] lg:min-h-[470px] grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+      
+      <!-- START ZONE (Bottom-aligned editorial stats in Brand Green & Kraft story) -->
+      <div class="lg:col-span-4 order-2 lg:order-1 self-end pb-2 lg:pb-8 z-20 text-start">
+        <!-- Brand Green Highlight Stats Block -->
+        <div class="inline-flex items-stretch bg-brandgreen text-white rounded-2xl px-4 py-3 mb-4 shadow-md shadow-brandgreen/15">
+          <div class="pe-4 border-e border-white/25">
+            <div class="font-display font-black text-lg sm:text-xl leading-none">500+</div>
+            <div id="stat-1-desc" class="text-[10px] font-medium text-white/90 mt-1 leading-tight">متجر وشركة شحن<br/>تعتمد على كراتيننا</div>
+          </div>
+          <div class="ps-4">
+            <div class="font-display font-black text-lg sm:text-xl leading-none">100%</div>
+            <div id="stat-2-desc" class="text-[10px] font-medium text-white/90 mt-1 leading-tight">ورق كرافت مموج<br/>مقاوم للسحق والرطوبة</div>
+          </div>
+        </div>
+
+        <!-- Editorial Sub-headline & Crisp Copy -->
+        <h2 id="hero-subhead" class="font-display font-extrabold text-xs sm:text-sm tracking-wide text-charcoal uppercase">
+          حيث تلتقي متانة الكرافت بدقة التصنيع.
+        </h2>
+        <p id="hero-desc" class="text-xs text-charcoal/70 leading-relaxed mt-1.5 max-w-[300px]">
+          في <strong class="text-charcoal font-bold">BOÎTE D'EMBALLAGE</strong> نصنّع كراتين الشحن المموجة (3 و5 طبقات) لحماية بضائع التجارة الإلكترونية والشحن الصناعي عبر كافة الولايات.
+        </p>
+      </div>
+
+      <!-- CENTERPIECE ZONE (Realistic Corrugated Kraft Shipping Cartons Composition + Emerald Light Sweep) -->
+      <div class="lg:col-span-4 order-1 lg:order-2 relative flex items-center justify-center py-4 lg:py-0 z-10">
+        <!-- Soft radial studio glow harmonizing Kraft & Emerald -->
+        <div class="absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-kraft-light/35 via-white to-brandgreen-light/60 blur-xl pointer-events-none"></div>
+
+        <!-- High-Craft Architectural Corrugated Cardboard Boxes Stack SVG -->
+        <svg viewBox="0 0 430 410" class="w-full max-w-[370px] sm:max-w-[415px] h-auto relative z-10 drop-shadow-[0_26px_26px_rgba(42,45,43,0.14)]" role="img" aria-label="تشكيلة كراتين شحن BOÎTE D'EMBALLAGE">
+          <defs>
+            <!-- Authentic Kraft Cardboard Gradients -->
+            <linearGradient id="kraftTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E7CCA6"/>
+              <stop offset="100%" stop-color="#D6B180"/>
+            </linearGradient>
+            <linearGradient id="kraftLeft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C89D6A"/>
+              <stop offset="100%" stop-color="#B38552"/>
+            </linearGradient>
+            <linearGradient id="kraftRight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#AE804E"/>
+              <stop offset="100%" stop-color="#94683B"/>
+            </linearGradient>
+            <linearGradient id="kraftInner" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8A6036"/>
+              <stop offset="100%" stop-color="#6E4A27"/>
+            </linearGradient>
+            <linearGradient id="brandTape" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2E9E5B"/>
+              <stop offset="100%" stop-color="#217844"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Studio Floor Contact Shadow -->
+          <ellipse cx="215" cy="376" rx="152" ry="18" fill="#2A2D2B" fill-opacity="0.10"/>
+
+          <!-- 1. BOTTOM LARGE 5-PLY INDUSTRIAL SHIPPING CARTON -->
+          <g transform="translate(0, 14)">
+            <!-- Left Face -->
+            <polygon points="80,226 215,280 215,362 80,308" fill="url(#kraftLeft)"/>
+            <!-- Right Face -->
+            <polygon points="215,280 350,226 350,308 215,362" fill="url(#kraftRight)"/>
+            <!-- Top Face -->
+            <polygon points="215,172 350,226 215,280 80,226" fill="url(#kraftTop)"/>
+            <!-- Center Flap Seam Line -->
+            <line x1="147" y1="199" x2="283" y2="253" stroke="#8C6236" stroke-width="1.5" stroke-opacity="0.55"/>
+            <!-- Branded Emerald Green Security Tape -->
+            <polygon points="141,201 154,196 289,250 276,255" fill="url(#brandTape)"/>
+            <polygon points="276,255 289,250 289,278 276,283" fill="#1D683B"/>
+            <!-- Authentic Shipping Handling Icons (This Side Up, Fragile, Keep Dry) -->
+            <g transform="translate(98, 256) skewY(21.5)" opacity="0.65">
+              <rect x="0" y="0" width="15" height="15" rx="1.5" stroke="#2A2D2B" stroke-width="1.5" fill="none"/>
+              <path d="M4.5 10L7.5 5.5L10.5 10" stroke="#2A2D2B" stroke-width="1.5" fill="none"/>
+              <rect x="20" y="0" width="15" height="15" rx="1.5" stroke="#2A2D2B" stroke-width="1.5" fill="none"/>
+              <path d="M24 4.5H31L29 9.5H26L24 4.5Z" fill="#2A2D2B"/>
+              <rect x="40" y="0" width="15" height="15" rx="1.5" stroke="#2A2D2B" stroke-width="1.5" fill="none"/>
+              <path d="M44 9C44 6.5 51 6.5 51 9M47.5 6.5V12" stroke="#2A2D2B" stroke-width="1.4" fill="none"/>
+            </g>
+            <!-- Printed Hexagonal Brand Stamp on Right Side -->
+            <g transform="translate(298, 276) skewY(-21.5) scale(0.32)" opacity="0.72">
+              <path d="M50 6 L88 28 L88 46 M88 64 L88 80 L50 102 L12 80 L12 28 L50 6" fill="none" stroke="#2A2D2B" stroke-width="9"/>
+              <path d="M50 22 L73 35 L42 53 L73 71 L50 84 L27 71 L27 42" fill="none" stroke="#2A2D2B" stroke-width="9"/>
+            </g>
+          </g>
+
+          <!-- 2. MIDDLE E-COMMERCE PARCEL BOX (Slightly rotated offset) -->
+          <g transform="translate(-10, -70)">
+            <!-- Left Face -->
+            <polygon points="115,196 222,240 222,306 115,262" fill="url(#kraftLeft)"/>
+            <!-- Right Face -->
+            <polygon points="222,240 329,196 329,262 222,306" fill="url(#kraftRight)"/>
+            <!-- Top Face -->
+            <polygon points="222,152 329,196 222,240 115,196" fill="url(#kraftTop)"/>
+            <!-- Dark Charcoal Kraft Tape Strip -->
+            <polygon points="164,174 174,170 281,214 271,218" fill="#2A2D2B" fill-opacity="0.88"/>
+            <polygon points="271,218 281,214 281,234 271,238" fill="#1E201F"/>
+            <!-- Crisp White Shipping Label with Barcode -->
+            <polygon points="242,185 284,168 306,177 264,194" fill="#FFFFFF" fill-opacity="0.95"/>
+            <line x1="252" y1="185" x2="278" y2="174" stroke="#2A2D2B" stroke-width="1.6"/>
+            <line x1="258" y1="188" x2="290" y2="175" stroke="#2E9E5B" stroke-width="2.2"/>
+          </g>
+
+          <!-- 3. TOP DIE-CUT MAILER BOX WITH BRANDED LOGO PRINT -->
+          <g transform="translate(10, -148)">
+            <!-- Left Face -->
+            <polygon points="145,176 218,206 218,250 145,220" fill="#B88B58"/>
+            <!-- Right Face -->
+            <polygon points="218,206 291,176 291,220 218,250" fill="#9E7243"/>
+            <!-- Top Lid -->
+            <polygon points="218,146 291,176 218,206 145,176" fill="#DFBE93"/>
+            <!-- Branded Emerald & Charcoal Seal -->
+            <polygon points="196,172 218,163 240,172 218,181" fill="#2E9E5B"/>
+            <polygon points="208,172 218,168 228,172 218,176" fill="#FFFFFF"/>
+          </g>
+        </svg>
+
+        <!-- Translucent Sweeping Emerald Green Light Beam -->
+        <div class="brand-ribbon-sweep absolute w-[125%] h-8 -rotate-[24deg] top-[52%] pointer-events-none z-20 rounded-full"></div>
+        <div class="brand-ribbon-sweep absolute w-[110%] h-3 -rotate-[24deg] top-[57%] opacity-80 pointer-events-none z-20 rounded-full"></div>
+      </div>
+
+      <!-- END ZONE (Bold Display Headline + Dark Pill CTA with Emerald Green Circle Arrow) -->
+      <div id="hero-end-zone" class="lg:col-span-4 order-3 flex flex-col items-start lg:items-end text-start lg:text-end z-20 lg:pb-6">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-wider uppercase text-brandgreen bg-brandgreen-light px-3 py-1 rounded-full mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-brandgreen"></span>
+          <span id="hero-kicker">بيع بالقطعة • كراتين ورولو</span>
+        </span>
+        <h1 id="hero-headline" class="font-display font-black text-3xl sm:text-4xl lg:text-[42px] text-charcoal leading-[1.14]">
+          فن التغليف<br/>الاحترافي<br/>للشحن
+        </h1>
+        <button onclick="scrollToSection('featured-section')" class="mt-5 inline-flex items-center gap-3 bg-charcoal hover:bg-brandgreen text-white text-xs sm:text-sm font-bold ps-5 pe-2 py-2 rounded-full transition shadow-lg group cursor-pointer">
+          <span id="hero-cta-text">اكتشف الكراتين</span>
+          <span class="w-7 h-7 rounded-full bg-white/15 text-limearrow flex items-center justify-center transition-transform group-hover:scale-105">
+            <svg id="hero-cta-arrow" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17L7 7m0 0h8m-8 0v8"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- 3. FEATURED COLLECTION SECTION (5-Card Studio Grid + Filter Tabs for Single Boxes & Rolls) -->
+    <section id="featured-section" class="mt-6 sm:mt-8 pt-4 relative z-20">
+      
+      <!-- Section Header -->
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
+        <div>
+          <h2 id="featured-title" class="font-display font-extrabold text-xl sm:text-2xl text-charcoal leading-tight">
+            الكراتين بالقطعة والرولو
+          </h2>
+          <p id="featured-subtitle" class="text-xs text-charcoal/65 mt-0.5">
+            اطلب بالقطعة الواحدة ابتداءً من 500 دج للكراتين أو اختر رولو التغليف والتموج المباشر.
+          </p>
+        </div>
+
+        <button onclick="openBulkModal()" class="inline-flex items-center gap-1.5 text-xs font-bold text-brandgreen hover:text-brandgreen-dark underline underline-offset-4 transition cursor-pointer">
+          <span id="featured-view-all">تفصيل مقاس خاص حسب الطلب</span>
+          <span>↗</span>
+        </button>
+      </div>
+
+      <!-- Category Filter Tabs (All / Single Boxes / Rolls) -->
+      <div class="flex flex-wrap items-center gap-2 mb-5">
+        <button id="filter-all" onclick="setCategoryFilter('all')" class="filter-tab bg-charcoal text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition cursor-pointer">
+          الكل
+        </button>
+        <button id="filter-box" onclick="setCategoryFilter('box')" class="filter-tab bg-pedestal hover:bg-brandgreen-light text-charcoal text-xs font-bold px-3.5 py-1.5 rounded-full transition cursor-pointer">
+          كراتين بالقطعة
+        </button>
+        <button id="filter-roll" onclick="setCategoryFilter('roll')" class="filter-tab bg-pedestal hover:bg-brandgreen-light text-charcoal text-xs font-bold px-3.5 py-1.5 rounded-full transition cursor-pointer">
+          الرولو (Rouleaux)
+        </button>
+      </div>
+
+      <!-- 5-Card Studio Grid -->
+      <div id="featured-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <!-- Injected cleanly via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SUBTLE CORPORATE FACTORY STRIP BELOW MAIN SHOWCASE -->
+  <section id="corporate-specs" class="w-full max-w-[1320px] mt-4 px-4 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-3 gap-4 text-charcoal/85">
+    <div class="bg-pedestal/80 rounded-2xl p-4 border border-charcoal/5 flex items-center gap-3.5">
+      <div class="w-10 h-10 rounded-xl bg-charcoal text-brandgreen-soft flex items-center justify-center shrink-0 font-display font-black text-sm">
+        ECT
+      </div>
+      <div>
+        <h3 id="spec-1-title" class="font-display font-bold text-sm text-charcoal">مقاومة سحق معتمدة ECT-32 / 44</h3>
+        <p id="spec-1-desc" class="text-[11px] text-charcoal/70 mt-0.5">تحمل تكديس رأسي آمن في المستودعات وشاحنات النقل.</p>
+      </div>
+    </div>
+
+    <div class="bg-pedestal/80 rounded-2xl p-4 border border-charcoal/5 flex items-center gap-3.5">
+      <div class="w-10 h-10 rounded-xl bg-brandgreen text-white flex items-center justify-center shrink-0 font-display font-black text-sm">
+        58
+      </div>
+      <div>
+        <h3 id="spec-2-title" class="font-display font-bold text-sm text-charcoal">توصيل سريع عبر 58 ولاية</h3>
+        <p id="spec-2-desc" class="text-[11px] text-charcoal/70 mt-0.5">تُشحن الكراتين مطوية ومربوطة لتوفير 85% من مساحة التخزين.</p>
+      </div>
+    </div>
+
+    <div class="bg-pedestal/80 rounded-2xl p-4 border border-charcoal/5 flex items-center justify-between gap-3">
+      <div>
+        <h3 id="spec-3-title" class="font-display font-bold text-sm text-charcoal">طباعة شعار متجرك وتفصيل خاص</h3>
+        <p id="spec-3-desc" class="text-[11px] text-charcoal/70 mt-0.5">اطلب مقاسك الخاص بدءاً من 100 صندوق فقط.</p>
+      </div>
+      <button id="spec-3-btn" onclick="openBulkModal()" class="bg-charcoal hover:bg-brandgreen text-white text-xs font-bold px-3.5 py-2 rounded-full transition shrink-0 cursor-pointer">
+        احسب السعر
+      </button>
+    </div>
+  </section>
+
+  <!-- BOTTOM STUDIO BRAND FOOTER -->
+  <footer class="mt-8 mb-5 flex items-center justify-center gap-2.5 text-charcoal/85 text-sm font-semibold">
+    <svg viewBox="0 0 100 108" class="w-5 h-5 shrink-0" aria-hidden="true">
+      <path d="M50 6 L88 28 L88 46 M88 64 L88 80 L50 102 L12 80 L12 28 L50 6" fill="none" stroke="#2A2D2B" stroke-width="8.5"/>
+      <path d="M50 22 L73 35 L42 53 L73 71 L50 84 L27 71 L27 42" fill="none" stroke="#2A2D2B" stroke-width="8.5"/>
+    </svg>
+    <span dir="ltr" class="font-display font-bold tracking-wide text-xs sm:text-sm">
+      <span class="text-brandgreen">BOÎTE</span> D'EMBALLAGE • boitedemballage.dz
+    </span>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- PRODUCT DETAIL & BUNDLE ORDER MODAL                                   -->
+  <!-- ===================================================================== -->
+  <div id="product-modal" class="fixed inset-0 bg-charcoal/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-canvas rounded-[26px] max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-white relative">
+      <button onclick="closeProductModal()" class="absolute top-5 end-5 w-8 h-8 rounded-full bg-pedestal hover:bg-charcoal hover:text-white flex items-center justify-center text-charcoal transition cursor-pointer" aria-label="Fermer / إغلاق">
+        ✕
+      </button>
+
+      <div id="modal-content">
+        <!-- Populated dynamically when a box card is clicked -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOM DIMENSION & BULK CALCULATOR MODAL                              -->
+  <!-- ===================================================================== -->
+  <div id="bulk-modal" class="fixed inset-0 bg-charcoal/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-canvas rounded-[26px] max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-white relative">
+      <button onclick="closeBulkModal()" class="absolute top-5 end-5 w-8 h-8 rounded-full bg-pedestal hover:bg-charcoal hover:text-white flex items-center justify-center text-charcoal transition cursor-pointer" aria-label="Fermer / إغلاق">
+        ✕
+      </button>
+
+      <span id="bulk-badge" class="inline-block bg-brandgreen text-white text-[11px] font-bold px-3 py-1 rounded-full mb-2">
+        خط التصنيع حسب الطلب
+      </span>
+      <h3 id="bulk-title" class="font-display font-black text-2xl text-charcoal">تفصيل كرتون بمقاس خاص</h3>
+      <p id="bulk-subtitle" class="text-xs text-charcoal/70 mt-1">حدد الأبعاد الداخلية بالسنتيمتر والسماكة وخيار طباعة الشعار لحساب السعر الفوري بالدينار الجزائري.</p>
+
+      <div class="grid grid-cols-3 gap-3 mt-5">
+        <div>
+          <label id="lbl-length" class="block text-xs font-bold text-charcoal mb-1">الطول (سم)</label>
+          <input type="number" id="cust-l" value="40" min="10" max="150" oninput="calcCustomBox()" class="w-full bg-white border border-charcoal/15 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:border-brandgreen"/>
+        </div>
+        <div>
+          <label id="lbl-width" class="block text-xs font-bold text-charcoal mb-1">العرض (سم)</label>
+          <input type="number" id="cust-w" value="30" min="10" max="150" oninput="calcCustomBox()" class="w-full bg-white border border-charcoal/15 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:border-brandgreen"/>
+        </div>
+        <div>
+          <label id="lbl-height" class="block text-xs font-bold text-charcoal mb-1">الارتفاع (سم)</label>
+          <input type="number" id="cust-h" value="25" min="5" max="150" oninput="calcCustomBox()" class="w-full bg-white border border-charcoal/15 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:border-brandgreen"/>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+        <div>
+          <label id="lbl-wall" class="block text-xs font-bold text-charcoal mb-1">نوع الجدار</label>
+          <select id="cust-ply" onchange="calcCustomBox()" class="w-full bg-white border border-charcoal/15 rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-brandgreen">
+            <option id="opt-ply-3" value="3">3 طبقات (B-Flute)</option>
+            <option id="opt-ply-5" value="5">5 طبقات (BC-Flute)</option>
+          </select>
+        </div>
+        <div>
+          <label id="lbl-print" class="block text-xs font-bold text-charcoal mb-1">طباعة الشعار</label>
+          <select id="cust-print" onchange="calcCustomBox()" class="w-full bg-white border border-charcoal/15 rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-brandgreen">
+            <option id="opt-print-no" value="0">كرافت سادة بدون طباعة</option>
+            <option id="opt-print-1" value="80">طباعة لون واحد (+80 دج)</option>
+          </select>
+        </div>
+        <div>
+          <label id="lbl-qty" class="block text-xs font-bold text-charcoal mb-1">الكمية (بالقطعة)</label>
+          <input type="number" id="cust-qty" value="10" min="1" step="1" oninput="calcCustomBox()" class="w-full bg-white border border-charcoal/15 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:border-brandgreen"/>
+        </div>
+      </div>
+
+      <div class="mt-5 bg-pedestal rounded-2xl p-4 flex items-center justify-between gap-3 border border-charcoal/5">
+        <div>
+          <div class="text-xs text-charcoal/70"><span id="lbl-unit-price">سعر القطعة الواحدة (ابتداءً من 500 دج):</span> <strong id="cust-unit-out" class="text-charcoal">500 دج</strong></div>
+          <div class="font-display font-black text-xl text-charcoal mt-0.5"><span id="lbl-total-price">الإجمالي:</span> <span id="cust-total-out" class="text-brandgreen">5,000 دج</span></div>
+        </div>
+        <button id="bulk-add-btn" onclick="addCustomToCart()" class="bg-charcoal hover:bg-brandgreen text-white text-xs font-bold px-5 py-3 rounded-full transition shrink-0 cursor-pointer">
+          أضف للسلة +
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER CART DRAWER                                                -->
+  <!-- ===================================================================== -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-charcoal/45 backdrop-blur-xs z-40 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-3 bottom-3 left-3 w-[calc(100%-24px)] max-w-md bg-canvas rounded-[24px] z-50 shadow-2xl transform -translate-x-[120%] transition-transform duration-300 flex flex-col overflow-hidden border border-white">
+    <div class="px-6 py-5 border-b border-charcoal/10 flex items-center justify-between bg-white">
+      <div>
+        <h3 id="cart-title" class="font-display font-black text-lg text-charcoal">سلة طلبية الشحن</h3>
+        <p id="cart-subtitle" class="text-[11px] text-charcoal/60">تسليم بالقطعة والرولو جاهز للتخزين</p>
+      </div>
+      <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full bg-pedestal hover:bg-charcoal hover:text-white flex items-center justify-center text-xs font-bold transition cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress Banner (Threshold: 50,000 DZD) -->
+    <div id="free-shipping-bar" class="px-6 py-2.5 bg-brandgreen-light border-b border-brandgreen/15 text-[11px] font-bold text-charcoal flex items-center justify-between">
+      <span id="shipping-status-text">توصيل مجاني للطلبات فوق 50,000 دج</span>
+      <span id="shipping-progress-pct" class="text-brandgreen font-extrabold">1%</span>
+    </div>
+
+    <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Cart items rendered via JS -->
+    </div>
+
+    <div class="p-5 bg-white border-t border-charcoal/10 space-y-3">
+      <div class="flex justify-between text-xs text-charcoal/70">
+        <span id="cart-boxes-label">إجمالي عدد القطع والرولو:</span>
+        <span id="cart-boxes-count" class="font-bold text-charcoal">1 قطعة / رولو</span>
+      </div>
+      <div class="flex justify-between font-display font-black text-lg text-charcoal">
+        <span id="cart-total-label">الإجمالي المستحق:</span>
+        <span id="cart-total-amount" class="text-brandgreen">500 دج</span>
+      </div>
+      <button onclick="openCheckoutModal()" class="w-full bg-charcoal hover:bg-brandgreen text-white font-bold text-xs sm:text-sm py-3.5 rounded-full transition flex items-center justify-center gap-2 cursor-pointer">
+        <span id="cart-checkout-btn">إتمام الطلب وإصدار الفاتورة</span>
+        <span id="cart-checkout-arrow" class="w-5 h-5 rounded-full bg-brandgreen text-white flex items-center justify-center text-xs">←</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- CHECKOUT / ORDER CONFIRMATION MODAL (WHATSAPP + SERIAL + TELEGRAM)    -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 bg-charcoal/55 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-canvas rounded-[26px] max-w-2xl w-full p-5 sm:p-7 shadow-2xl border border-white relative my-auto max-h-[92vh] overflow-y-auto">
+      <button onclick="closeCheckoutModal()" class="absolute top-5 end-5 w-8 h-8 rounded-full bg-pedestal hover:bg-charcoal hover:text-white flex items-center justify-center text-charcoal transition cursor-pointer" aria-label="Fermer / إغلاق">
+        ✕
+      </button>
+
+      <!-- Header & Generated Serial Badge -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pe-10">
+        <div>
+          <span id="chk-badge" class="inline-block bg-brandgreen text-white text-[11px] font-bold px-3 py-1 rounded-full">
+            تأكيد الطلبية عبر واتساب
+          </span>
+          <h3 id="chk-title" class="font-display font-black text-xl sm:text-2xl text-charcoal mt-1.5">
+            بيانات الزبون وتأكيد الطلبية
+          </h3>
+        </div>
+        <div class="bg-white border border-charcoal/15 rounded-2xl px-3.5 py-2 text-start">
+          <div id="chk-serial-label" class="text-[10px] font-bold text-charcoal/55 uppercase">الرقم التسلسلي للطلبية</div>
+          <div id="chk-serial-value" class="font-display font-black text-xs sm:text-sm text-brandgreen" dir="ltr">BTE-20260101-0000</div>
+        </div>
+      </div>
+
+      <!-- Buyer Form -->
+      <form id="checkout-form" onsubmit="submitOrderToWhatsApp(event)" class="mt-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label id="chk-lbl-name" class="block text-xs font-bold text-charcoal mb-1">الاسم الكامل / اسم الشركة *</label>
+            <input type="text" id="chk-name" required oninput="refreshOrderPreview()" placeholder="مثال: أمين بن علي / متجر النور" class="w-full bg-white border border-charcoal/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:border-brandgreen"/>
+          </div>
+          <div>
+            <label id="chk-lbl-phone" class="block text-xs font-bold text-charcoal mb-1">رقم الهاتف *</label>
+            <input type="tel" id="chk-phone" required oninput="refreshOrderPreview()" placeholder="0550 00 00 00" dir="ltr" class="w-full bg-white border border-charcoal/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:border-brandgreen text-start"/>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label id="chk-lbl-wilaya" class="block text-xs font-bold text-charcoal mb-1">الولاية والعنوان بالتفصيل *</label>
+            <input type="text" id="chk-wilaya" required oninput="refreshOrderPreview()" placeholder="مثال: باتنة - وسط المدينة، حي..." class="w-full bg-white border border-charcoal/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:border-brandgreen"/>
+          </div>
+          <div>
+            <label id="chk-lbl-paid" class="block text-xs font-bold text-charcoal mb-1">المبلغ المدفوع / التسبيق (اختياري - دج)</label>
+            <input type="number" id="chk-paid" min="0" step="50" value="0" oninput="refreshOrderPreview()" class="w-full bg-white border border-charcoal/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:border-brandgreen"/>
+          </div>
+        </div>
+
+        <div>
+          <label id="chk-lbl-notes" class="block text-xs font-bold text-charcoal mb-1">ملاحظات إضافية للشحن أو الطباعة</label>
+          <input type="text" id="chk-notes" oninput="refreshOrderPreview()" placeholder="مثال: التوصيل عبر مكتب الشحن أو الاتصال قبل الوصول..." class="w-full bg-white border border-charcoal/15 rounded-xl px-3.5 py-2 text-xs font-medium focus:outline-none focus:border-brandgreen"/>
+        </div>
+
+        <!-- Financial Summary Strip (Total / Paid / Remaining Unpaid Balance) -->
+        <div class="grid grid-cols-3 gap-2.5 bg-pedestal rounded-2xl p-3.5 border border-charcoal/10">
+          <div class="bg-white rounded-xl p-2.5">
+            <span id="chk-sum-total-lbl" class="text-[10px] font-bold text-charcoal/60 block">السعر الإجمالي</span>
+            <strong id="chk-sum-total" class="font-display font-black text-sm sm:text-base text-charcoal">500 دج</strong>
+          </div>
+          <div class="bg-white rounded-xl p-2.5">
+            <span id="chk-sum-paid-lbl" class="text-[10px] font-bold text-charcoal/60 block">المبلغ المدفوع</span>
+            <strong id="chk-sum-paid" class="font-display font-black text-sm sm:text-base text-brandgreen">0 دج</strong>
+          </div>
+          <div class="bg-white rounded-xl p-2.5">
+            <span id="chk-sum-rem-lbl" class="text-[10px] font-bold text-charcoal/60 block">المبلغ المتبقي</span>
+            <strong id="chk-sum-rem" class="font-display font-black text-sm sm:text-base text-charcoal">500 دج</strong>
+          </div>
+        </div>
+
+        <!-- Structured Message Preview -->
+        <div class="bg-white rounded-2xl p-3.5 border border-charcoal/10">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="chk-preview-lbl" class="text-[11px] font-extrabold text-charcoal">معاينة رسالة الطلبية لواتساب التاجر:</span>
+            <button type="button" onclick="regenerateSerial()" id="chk-regen-btn" class="text-[11px] font-bold text-brandgreen hover:underline cursor-pointer">
+              تحديث الرقم التسلسلي ↻
+            </button>
+          </div>
+          <pre id="chk-message-preview" class="text-[11px] leading-relaxed whitespace-pre-wrap font-sans bg-pedestal/70 rounded-xl p-3 text-charcoal/90 max-h-40 overflow-y-auto select-all"></pre>
+        </div>
+
+        <!-- Action Buttons: Confirm via WhatsApp + Copy Message + Copy Telegram Payload -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="copyOrderMessage()" id="chk-copy-msg-btn" class="flex-1 sm:flex-initial bg-pedestal hover:bg-charcoal hover:text-white text-charcoal text-xs font-bold px-3.5 py-3 rounded-full transition cursor-pointer">
+              نسخ الرسالة
+        <!-- Action Buttons: Confirm via WhatsApp + Copy Message -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
+          <button type="button" onclick="copyOrderMessage()" id="chk-copy-msg-btn" class="bg-pedestal hover:bg-charcoal hover:text-white text-charcoal text-xs font-bold px-4 py-3.5 rounded-full transition cursor-pointer">
+            نسخ الرسالة
+          </button>
+
+          <button type="submit" id="chk-confirm-btn" class="bg-charcoal hover:bg-brandgreen text-white text-xs sm:text-sm font-extrabold px-6 py-3.5 rounded-full transition flex items-center justify-center gap-2 shadow-md cursor-pointer">
+            <span id="chk-confirm-text">تأكيد الطلبية وإرسال عبر واتساب</span>
+            <span>↗</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC (Bilingual AR/FR + Single-Piece Pricing from 500 DZD + Rolls + WhatsApp Checkout) -->
+  <script>
+    // =====================================================================
+    // MERCHANT CONFIGURATION (Update WhatsApp Number in international format without '+')
+    // Example for Algeria: '213550000000'
+    // =====================================================================
+    const MERCHANT_WHATSAPP_PHONE = '213557053130';
+    const MERCHANT_BRAND_NAME = "BOÎTE D'EMBALLAGE";
+
+    let currentLang = 'ar';
+    let currentCategoryFilter = 'all';
+    const FREE_SHIPPING_THRESHOLD = 50000; // 50,000 DZD
+    const MIN_SINGLE_BOX_PRICE = 500;      // Cheapest single box = 500 DZD
+    let currentOrderSerial = '';
+
+    const translations = {
+      ar: {
+        brandArSub: 'علب التغليف',
+        langBtnLabel: 'FR',
+        navHome: 'الرئيسية',
+        navProducts: 'الكراتين والرولو',
+        navCustom: 'مقاس خاص',
+        navAbout: 'عن المصنع',
+        navCart: 'السلة',
+        stat1Desc: 'متجر وشركة شحن<br/>تطلب بالقطعة والرولو',
+        stat2Desc: 'ورق كرافت مموج<br/>مقاوم للسحق والرطوبة',
+        heroKicker: 'بيع بالقطعة • كراتين ورولو',
+        heroSubhead: 'حيث تلتقي متانة الكرافت بدقة التصنيع.',
+        heroDesc: 'في <strong class="text-charcoal font-bold">BOÎTE D\'EMBALLAGE</strong> نوفر كراتين الشحن بالقطعة الواحدة ابتداءً من 500 دج ورولو التغليف المموج والكرافت.',
+        heroHeadline: 'فن التغليف<br/>الاحترافي<br/>للشحن',
+        heroCta: 'اكتشف الكراتين',
+        featuredTitle: 'الكراتين بالقطعة والرولو',
+        featuredSubtitle: 'اطلب بالقطعة الواحدة ابتداءً من 500 دج للكراتين أو اختر رولو التغليف والتموج المباشر.',
+        featuredViewAll: 'تفصيل مقاس خاص حسب الطلب',
+        filterAll: 'الكل',
+        filterBox: 'كراتين بالقطعة',
+        filterRoll: 'الرولو (Rouleaux)',
+        spec1Title: 'مقاومة سحق معتمدة ECT-32 / 44',
+        spec1Desc: 'تحمل تكديس رأسي آمن في المستودعات وشاحنات النقل.',
+        spec2Title: 'توصيل سريع عبر 58 ولاية',
+        spec2Desc: 'إمكانية طلب قطعة واحدة أو عدة قطع ورولو دون قيود.',
+        spec3Title: 'طباعة شعار متجرك وتفصيل خاص',
+        spec3Desc: 'اطلب مقاسك الخاص بالقطعة ابتداءً من 500 دج.',
+        spec3Btn: 'احسب السعر',
+        bulkBadge: 'خط التصنيع حسب الطلب',
+        bulkTitle: 'تفصيل كرتون بالقطعة',
+        bulkSubtitle: 'حدد الأبعاد الداخلية بالسنتيمتر والسماكة وخيار طباعة الشعار (أقل سعر للقطعة الواحدة 500 دج).',
+        lblLength: 'الطول (سم)',
+        lblWidth: 'العرض (سم)',
+        lblHeight: 'الارتفاع (سم)',
+        lblWall: 'نوع الجدار',
+        optPly3: '3 طبقات (B-Flute)',
+        optPly5: '5 طبقات (BC-Flute)',
+        lblPrint: 'طباعة الشعار',
+        optPrintNo: 'كرافت سادة بدون طباعة',
+        optPrint1: 'طباعة لون واحد (+80 دج)',
+        lblQty: 'الكمية (بالقطعة)',
+        lblUnitPrice: 'سعر القطعة الواحدة (ابتداءً من 500 دج):',
+        lblTotalPrice: 'الإجمالي:',
+        bulkAddBtn: 'أضف للسلة +',
+        cartTitle: 'سلة طلبية الشحن',
+        cartSubtitle: 'تسليم بالقطعة والرولو جاهز للتخزين',
+        cartBoxesLabel: 'إجمالي عدد القطع والرولو:',
+        cartTotalLabel: 'الإجمالي المستحق:',
+        cartCheckoutBtn: 'إتمام الطلب وتأكيده',
+        emptyCart: 'السلة فارغة حالياً. اختر كرتوناً بالقطعة أو رولو من القائمة.',
+        perPieceLabel: 'سعر القطعة الواحدة',
+        perRollLabel: 'سعر الرولو الواحد',
+        unitCountLabel: (n, isRoll) => isRoll ? `${n} رولو` : `${n} قطعة`,
+        dimsLabel: 'الأبعاد / القياس',
+        loadLabel: 'التحمل / المواصفات',
+        priceLabel: 'السعر للقطعة',
+        addToCartBtn: 'أضف القطعة',
+        itemUnitWord: 'قطعة / رولو',
+        customItemName: (l, w, h) => `كرتون خاص (${l}×${w}×${h} سم)`,
+        customItemDims: (ply, qty, printed) => `${ply} طبقات • ${printed ? 'مطبوع' : 'سادة'} • ${qty} قطعة`,
+        shippingRemaining: (rem) => `أضف ${rem} للحصول على توصيل مجاني`,
+        shippingUnlocked: 'مبروك! توصيل مجاني مفعّل لطلبيتك',
+        wishlistToast: (c) => `قائمة المنتجات المفضلة (${c})`,
+        wishlistAdded: 'تم الحفظ في قائمة المفضلة',
+        wishlistRemoved: 'تمت الإزالة من المفضلة',
+        addedUnitsToast: (q, isRoll) => isRoll ? `تمت إضافة ${q} رولو إلى السلة` : `تمت إضافة ${q} قطعة إلى السلة`,
+        addedCustomToast: (q) => `تمت إضافة ${q} قطعة بمقاس مخصص للسلة`,
+        emptyCartToast: 'يرجى إضافة منتجات للسلة أولاً',
+        langSwitchedToast: 'تم التبديل إلى اللغة العربية (دج)',
+        // Checkout & WhatsApp translations
+        chkBadge: 'تأكيد الطلبية عبر واتساب',
+        chkTitle: 'بيانات الزبون وتأكيد الطلبية',
+        chkSerialLabel: 'الرقم التسلسلي للطلبية',
+        chkLblName: 'الاسم الكامل / اسم الشركة *',
+        chkLblPhone: 'رقم الهاتف *',
+        chkLblWilaya: 'الولاية والعنوان بالتفصيل *',
+        chkLblPaid: 'المبلغ المدفوع / التسبيق (اختياري - دج)',
+        chkLblNotes: 'ملاحظات إضافية للشحن أو الطباعة',
+        chkSumTotalLbl: 'السعر الإجمالي',
+        chkSumPaidLbl: 'المبلغ المدفوع',
+        chkSumRemLbl: 'المبلغ المتبقي',
+        chkPreviewLbl: 'معاينة رسالة الطلبية لواتساب التاجر:',
+        chkRegenBtn: 'تحديث الرقم التسلسلي ↻',
+        chkCopyMsgBtn: 'نسخ الرسالة',
+        chkConfirmText: 'تأكيد الطلبية وإرسال عبر واتساب',
+        copiedMsgToast: 'تم نسخ رسالة الطلبية بنجاح',
+        waOpenedToast: (serial) => `تم فتح واتساب للطلبية رقم ${serial}`,
+        defaultBuyerName: 'غير محدد',
+        defaultBuyerPhone: 'غير محدد',
+        defaultBuyerWilaya: 'غير محدد',
+        waHeader: 'طلبية جديدة من متجر BOÎTE D\'EMBALLAGE',
+        waSerial: 'الرقم التسلسلي',
+        waBuyerSection: 'معلومات المشتري',
+        waName: 'الاسم',
+        waPhone: 'الهاتف',
+        waAddress: 'الولاية والعنوان',
+        waItemsSection: 'تفاصيل الطلبية',
+        waFinanceSection: 'الحساب المالي',
+        waTotal: 'السعر الإجمالي',
+        waPaid: 'المبلغ المدفوع',
+        waRemaining: 'المبلغ المتبقي',
+        waNotes: 'ملاحظات'
+      },
+      fr: {
+        brandArSub: 'علب التغليف',
+        langBtnLabel: 'عربي',
+        navHome: 'Accueil',
+        navProducts: 'Cartons & Rouleaux',
+        navCustom: 'Sur-mesure',
+        navAbout: "L'usine",
+        navCart: 'Panier',
+        stat1Desc: 'E-commerces & ateliers<br/>à la pièce et au rouleau',
+        stat2Desc: 'Carton kraft ondulé<br/>haute résistance',
+        heroKicker: 'À L’UNITÉ • CARTONS & ROULEAUX',
+        heroSubhead: "L'alliance de la robustesse kraft et de la précision.",
+        heroDesc: 'Chez <strong class="text-charcoal font-bold">BOÎTE D\'EMBALLAGE</strong>, commandez vos cartons à l’unité dès 500 DZD ainsi que nos rouleaux kraft et carton ondulé.',
+        heroHeadline: "L'ART DE<br/>L'EMBALLAGE<br/>EXPÉDITION",
+        heroCta: 'Découvrir les cartons',
+        featuredTitle: 'Cartons à l’Unité & Rouleaux',
+        featuredSubtitle: 'À la pièce dès 500 DZD pour les cartons ou choisissez nos rouleaux d’emballage et d’ondulé.',
+        featuredViewAll: 'Commander un format sur-mesure',
+        filterAll: 'Tout',
+        filterBox: 'Cartons à l’unité',
+        filterRoll: 'Rouleaux (رولو)',
+        spec1Title: 'Résistance certifiée ECT-32 / 44',
+        spec1Desc: 'Gerbage vertical sécurisé en entrepôt et transport longue distance.',
+        spec2Title: 'Livraison rapide 58 Wilayas',
+        spec2Desc: 'Commande flexible à l’unité ou en rouleaux selon vos besoins.',
+        spec3Title: 'Impression logo & format sur-mesure',
+        spec3Desc: 'Commandez vos dimensions exactes dès 500 DZD/pièce.',
+        spec3Btn: 'Calculer',
+        bulkBadge: 'FABRICATION SUR-MESURE',
+        bulkTitle: 'Caisse Carton à l’Unité',
+        bulkSubtitle: 'Saisissez les dimensions intérieures (cm), la cannelure et l’impression (prix minimum 500 DZD/pièce).',
+        lblLength: 'Longueur (cm)',
+        lblWidth: 'Largeur (cm)',
+        lblHeight: 'Hauteur (cm)',
+        lblWall: 'Cannelure',
+        optPly3: 'Simple (B-Flute)',
+        optPly5: 'Double (BC-Flute)',
+        lblPrint: 'Impression Logo',
+        optPrintNo: 'Kraft vierge sans logo',
+        optPrint1: 'Impression 1 couleur (+80 DZD)',
+        lblQty: 'Quantité (à la pièce)',
+        lblUnitPrice: 'Prix à la pièce (dès 500 DZD) :',
+        lblTotalPrice: 'Total :',
+        bulkAddBtn: 'Ajouter au panier +',
+        cartTitle: 'Panier de Commande',
+        cartSubtitle: 'Livraison à l’unité et en rouleaux',
+        cartBoxesLabel: 'Total pièces & rouleaux :',
+        cartTotalLabel: 'Total à payer :',
+        cartCheckoutBtn: 'Finaliser et confirmer',
+        emptyCart: 'Votre panier est vide. Sélectionnez un carton à l’unité ou un rouleau.',
+        perPieceLabel: 'Prix à la pièce',
+        perRollLabel: 'Prix du rouleau',
+        unitCountLabel: (n, isRoll) => isRoll ? `${n} rouleau(x)` : `${n} pièce(s)`,
+        dimsLabel: 'Dimensions',
+        loadLabel: 'Charge / Spéc.',
+        priceLabel: 'Prix unitaire',
+        addToCartBtn: 'Ajouter',
+        itemUnitWord: 'unités',
+        customItemName: (l, w, h) => `Sur-mesure (${l}×${w}×${h} cm)`,
+        customItemDims: (ply, qty, printed) => `${ply === '5' ? 'Double' : 'Simple'} • ${printed ? 'Imprimé' : 'Vierge'} • ${qty} pcs`,
+        shippingRemaining: (rem) => `Plus que ${rem} pour la livraison gratuite`,
+        shippingUnlocked: 'Livraison gratuite débloquée !',
+        wishlistToast: (c) => `Liste de favoris (${c})`,
+        wishlistAdded: 'Ajouté aux favoris',
+        wishlistRemoved: 'Retiré des favoris',
+        addedUnitsToast: (q, isRoll) => isRoll ? `${q} rouleau(x) ajouté(s) au panier` : `${q} pièce(s) ajoutée(s) au panier`,
+        addedCustomToast: (q) => `${q} pièce(s) sur-mesure ajoutée(s) au panier`,
+        emptyCartToast: 'Veuillez ajouter des produits au panier',
+        langSwitchedToast: 'Langue basculée en Français (DZD)',
+        // Checkout & WhatsApp translations
+        chkBadge: 'CONFIRMER VIA WHATSAPP',
+        chkTitle: 'Infos Client & Confirmation',
+        chkSerialLabel: 'NUMÉRO DE SÉRIE COMMANDE',
+        chkLblName: 'Nom complet / Entreprise *',
+        chkLblPhone: 'Numéro de téléphone *',
+        chkLblWilaya: 'Wilaya & adresse détaillée *',
+        chkLblPaid: 'Montant payé / Avance (optionnel - DZD)',
+        chkLblNotes: 'Notes de livraison ou impression',
+        chkSumTotalLbl: 'Prix total',
+        chkSumPaidLbl: 'Montant payé',
+        chkSumRemLbl: 'Reste à payer',
+        chkPreviewLbl: 'Aperçu du message WhatsApp commerçant :',
+        chkRegenBtn: 'Nouveau numéro ↻',
+        chkCopyMsgBtn: 'Copier message',
+        chkConfirmText: 'Confirmer la commande via WhatsApp',
+        copiedMsgToast: 'Message de commande copié',
+        waOpenedToast: (serial) => `WhatsApp ouvert pour la commande ${serial}`,
+        defaultBuyerName: 'Non renseigné',
+        defaultBuyerPhone: 'Non renseigné',
+        defaultBuyerWilaya: 'Non renseignée',
+        waHeader: 'NOUVELLE COMMANDE - BOÎTE D\'EMBALLAGE',
+        waSerial: 'N° Série',
+        waBuyerSection: 'INFOS ACHETEUR',
+        waName: 'Nom',
+        waPhone: 'Téléphone',
+        waAddress: 'Wilaya / Adresse',
+        waItemsSection: 'ARTICLES COMMANDÉS',
+        waFinanceSection: 'RÉCAPITULATIF FINANCIER',
+        waTotal: 'Total commande',
+        waPaid: 'Montant payé',
+        waRemaining: 'Reste à payer',
+        waNotes: 'Notes'
+      }
+    };
+
+    function t(key, ...args) {
+      const val = translations[currentLang][key];
+      return typeof val === 'function' ? val(...args) : val;
+    }
+
+    function formatDZD(amount) {
+      const rounded = Math.round(amount);
+      if (currentLang === 'ar') {
+        return `${rounded.toLocaleString('en-US')} دج`;
+      }
+      return `${rounded.toLocaleString('fr-FR')} DZD`;
+    }
+
+    // Generate unique order & customer serial number (e.g. BTE-20261205-8492)
+    function generateSerialNumber() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `BTE-${yyyy}${mm}${dd}-${rand}`;
+    }
+
+    function regenerateSerial() {
+      currentOrderSerial = generateSerialNumber();
+      const serialEl = document.getElementById('chk-serial-value');
+      if (serialEl) serialEl.textContent = currentOrderSerial;
+      refreshOrderPreview();
+    }
+
+    function getCartTotals() {
+      const totalUnits = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + (item.qty * item.unitPrice), 0);
+      const rawPaid = parseFloat(document.getElementById('chk-paid')?.value) || 0;
+      const paidAmount = Math.max(0, Math.min(totalAmount, rawPaid));
+      const remainingAmount = Math.max(0, totalAmount - paidAmount);
+      return { totalUnits, totalAmount, paidAmount, remainingAmount };
+    }
+
+    function getItemDisplayInfo(item) {
+      if (item.isCustom) {
+        return {
+          title: t('customItemName', item.customSpec.l, item.customSpec.w, item.customSpec.h),
+          subtitle: t('customItemDims', item.customSpec.ply, item.customSpec.qty, item.customSpec.printed)
+        };
+      }
+      const box = boxes.find(b => b.id === item.boxId);
+      return {
+        title: box.pillName[currentLang],
+        subtitle: `${box.dims[currentLang]} • ${box.isRoll ? t('perRollLabel') : t('perPieceLabel')}`
+      };
+    }
+
+    function buildOrderPayload() {
+      const { totalUnits, totalAmount, paidAmount, remainingAmount } = getCartTotals();
+      const buyerNameRaw = (document.getElementById('chk-name')?.value || '').trim();
+      const buyerPhoneRaw = (document.getElementById('chk-phone')?.value || '').trim();
+      const buyerWilayaRaw = (document.getElementById('chk-wilaya')?.value || '').trim();
+      const notesRaw = (document.getElementById('chk-notes')?.value || '').trim();
+
+      const items = cart.map(item => {
+        const info = getItemDisplayInfo(item);
+        return {
+          name: info.title,
+          spec: info.subtitle,
+          qty: item.qty,
+          unitPriceDzd: item.unitPrice,
+          lineTotalDzd: item.qty * item.unitPrice,
+          isRoll: Boolean(item.isRoll),
+          isCustom: Boolean(item.isCustom)
+        };
+      });
+
+      return {
+        brand: MERCHANT_BRAND_NAME,
+        serialNumber: currentOrderSerial,
+        createdAt: new Date().toISOString(),
+        buyer: {
+          name: buyerNameRaw || t('defaultBuyerName'),
+          phone: buyerPhoneRaw || t('defaultBuyerPhone'),
+          address: buyerWilayaRaw || t('defaultBuyerWilaya')
+        },
+        items,
+        summary: {
+          totalUnits,
+          totalPriceDzd: totalAmount,
+          paidAmountDzd: paidAmount,
+          remainingBalanceDzd: remainingAmount,
+          isFullyPaid: remainingAmount === 0 && totalAmount > 0
+        },
+        notes: notesRaw
+      };
+    }
+
+    function buildWhatsAppMessage(payload) {
+      const lines = [
+        `*${t('waHeader')}*`,
+        `🔖 *${t('waSerial')}:* \`${payload.serialNumber}\``,
+        '',
+        `*${t('waBuyerSection')}:*`,
+        `• ${t('waName')}: ${payload.buyer.name}`,
+        `• ${t('waPhone')}: ${payload.buyer.phone}`,
+        `• ${t('waAddress')}: ${payload.buyer.address}`,
+        '',
+        `*${t('waItemsSection')}:*`
+      ];
+
+      payload.items.forEach((it, idx) => {
+        lines.push(`${idx + 1}. ${it.name} (${it.qty} × ${formatDZD(it.unitPriceDzd)}) = *${formatDZD(it.lineTotalDzd)}*`);
+      });
+
+      lines.push(
+        '',
+        `*${t('waFinanceSection')}:*`,
+        `• ${t('waTotal')}: *${formatDZD(payload.summary.totalPriceDzd)}*`,
+        `• ${t('waPaid')}: *${formatDZD(payload.summary.paidAmountDzd)}*`,
+        `• ${t('waRemaining')}: *${formatDZD(payload.summary.remainingBalanceDzd)}*`
+      );
+
+      if (payload.notes) {
+        lines.push(`• ${t('waNotes')}: ${payload.notes}`);
+      }
+
+      return lines.join('\n');
+    }
+
+    function refreshOrderPreview() {
+      const { totalAmount, paidAmount, remainingAmount } = getCartTotals();
+      const totalEl = document.getElementById('chk-sum-total');
+      const paidEl = document.getElementById('chk-sum-paid');
+      const remEl = document.getElementById('chk-sum-rem');
+      const previewEl = document.getElementById('chk-message-preview');
+
+      if (!totalEl || !paidEl || !remEl || !previewEl) return;
+
+      totalEl.textContent = formatDZD(totalAmount);
+      paidEl.textContent = formatDZD(paidAmount);
+      remEl.textContent = formatDZD(remainingAmount);
+      remEl.className = remainingAmount === 0 && totalAmount > 0
+        ? 'font-display font-black text-sm sm:text-base text-brandgreen'
+        : 'font-display font-black text-sm sm:text-base text-charcoal';
+
+      const payload = buildOrderPayload();
+      previewEl.textContent = buildWhatsAppMessage(payload);
+    }
+
+    function openCheckoutModal() {
+      if (cart.length === 0) {
+        showToast(t('emptyCartToast'));
+        return;
+      }
+      if (!currentOrderSerial) {
+        currentOrderSerial = generateSerialNumber();
+      }
+      document.getElementById('chk-serial-value').textContent = currentOrderSerial;
+      refreshOrderPreview();
+
+      toggleCart(false);
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Copy failed');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyOrderMessage() {
+      const payload = buildOrderPayload();
+      copyTextFallback(buildWhatsAppMessage(payload), t('copiedMsgToast'));
+    }
+
+    function submitOrderToWhatsApp(event) {
+      event.preventDefault();
+      if (cart.length === 0) {
+        showToast(t('emptyCartToast'));
+        return;
+      }
+      if (!currentOrderSerial) {
+        currentOrderSerial = generateSerialNumber();
+      }
+      const payload = buildOrderPayload();
+      const message = buildWhatsAppMessage(payload);
+      const cleanPhone = String(MERCHANT_WHATSAPP_PHONE).replace(/[^\d]/g, '');
+      const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast(t('waOpenedToast', payload.serialNumber));
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'fr' : 'ar';
+      const isAr = currentLang === 'ar';
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+      const ctaArrow = document.getElementById('hero-cta-arrow');
+      if (ctaArrow) {
+        ctaArrow.style.transform = isAr ? 'rotate(0deg)' : 'rotate(90deg)';
+      }
+
+      const checkoutArrow = document.getElementById('cart-checkout-arrow');
+      if (checkoutArrow) {
+        checkoutArrow.textContent = isAr ? '←' : '→';
+      }
+
+      applyTranslations();
+      renderFeaturedCards();
+      updateCartUI();
+      calcCustomBox();
+      refreshOrderPreview();
+
+      if (activeModalBoxId && !document.getElementById('product-modal').classList.contains('hidden')) {
+        openProductModal(activeModalBoxId);
+      }
+
+      showToast(t('langSwitchedToast'));
+    }
+
+    function applyTranslations() {
+      document.getElementById('brand-ar-sub').style.display = currentLang === 'ar' ? 'block' : 'none';
+      document.getElementById('lang-toggle-label').textContent = t('langBtnLabel');
+      document.getElementById('nav-home').textContent = t('navHome');
+      document.getElementById('nav-products').textContent = t('navProducts');
+      document.getElementById('nav-custom').textContent = t('navCustom');
+      document.getElementById('nav-about').textContent = t('navAbout');
+      document.getElementById('nav-cart-label').textContent = t('navCart');
+
+      document.getElementById('stat-1-desc').innerHTML = t('stat1Desc');
+      document.getElementById('stat-2-desc').innerHTML = t('stat2Desc');
+      document.getElementById('hero-kicker').textContent = t('heroKicker');
+      document.getElementById('hero-subhead').textContent = t('heroSubhead');
+      document.getElementById('hero-desc').innerHTML = t('heroDesc');
+      document.getElementById('hero-headline').innerHTML = t('heroHeadline');
+      document.getElementById('hero-cta-text').textContent = t('heroCta');
+
+      document.getElementById('featured-title').textContent = t('featuredTitle');
+      document.getElementById('featured-subtitle').textContent = t('featuredSubtitle');
+      document.getElementById('featured-view-all').textContent = t('featuredViewAll');
+      document.getElementById('filter-all').textContent = t('filterAll');
+      document.getElementById('filter-box').textContent = t('filterBox');
+      document.getElementById('filter-roll').textContent = t('filterRoll');
+
+      document.getElementById('spec-1-title').textContent = t('spec1Title');
+      document.getElementById('spec-1-desc').textContent = t('spec1Desc');
+      document.getElementById('spec-2-title').textContent = t('spec2Title');
+      document.getElementById('spec-2-desc').textContent = t('spec2Desc');
+      document.getElementById('spec-3-title').textContent = t('spec3Title');
+      document.getElementById('spec-3-desc').textContent = t('spec3Desc');
+      document.getElementById('spec-3-btn').textContent = t('spec3Btn');
+
+      document.getElementById('bulk-badge').textContent = t('bulkBadge');
+      document.getElementById('bulk-title').textContent = t('bulkTitle');
+      document.getElementById('bulk-subtitle').textContent = t('bulkSubtitle');
+      document.getElementById('lbl-length').textContent = t('lblLength');
+      document.getElementById('lbl-width').textContent = t('lblWidth');
+      document.getElementById('lbl-height').textContent = t('lblHeight');
+      document.getElementById('lbl-wall').textContent = t('lblWall');
+      document.getElementById('opt-ply-3').textContent = t('optPly3');
+      document.getElementById('opt-ply-5').textContent = t('optPly5');
+      document.getElementById('lbl-print').textContent = t('lblPrint');
+      document.getElementById('opt-print-no').textContent = t('optPrintNo');
+      document.getElementById('opt-print-1').textContent = t('optPrint1');
+      document.getElementById('lbl-qty').textContent = t('lblQty');
+      document.getElementById('lbl-unit-price').textContent = t('lblUnitPrice');
+      document.getElementById('lbl-total-price').textContent = t('lblTotalPrice');
+      document.getElementById('bulk-add-btn').textContent = t('bulkAddBtn');
+
+      document.getElementById('cart-title').textContent = t('cartTitle');
+      document.getElementById('cart-subtitle').textContent = t('cartSubtitle');
+      document.getElementById('cart-boxes-label').textContent = t('cartBoxesLabel');
+      document.getElementById('cart-total-label').textContent = t('cartTotalLabel');
+      document.getElementById('cart-checkout-btn').textContent = t('cartCheckoutBtn');
+
+      // Checkout modal translations
+      document.getElementById('chk-badge').textContent = t('chkBadge');
+      document.getElementById('chk-title').textContent = t('chkTitle');
+      document.getElementById('chk-serial-label').textContent = t('chkSerialLabel');
+      document.getElementById('chk-lbl-name').textContent = t('chkLblName');
+      document.getElementById('chk-lbl-phone').textContent = t('chkLblPhone');
+      document.getElementById('chk-lbl-wilaya').textContent = t('chkLblWilaya');
+      document.getElementById('chk-lbl-paid').textContent = t('chkLblPaid');
+      document.getElementById('chk-lbl-notes').textContent = t('chkLblNotes');
+      document.getElementById('chk-sum-total-lbl').textContent = t('chkSumTotalLbl');
+      document.getElementById('chk-sum-paid-lbl').textContent = t('chkSumPaidLbl');
+      document.getElementById('chk-sum-rem-lbl').textContent = t('chkSumRemLbl');
+      document.getElementById('chk-preview-lbl').textContent = t('chkPreviewLbl');
+      document.getElementById('chk-regen-btn').textContent = t('chkRegenBtn');
+      document.getElementById('chk-copy-msg-btn').textContent = t('chkCopyMsgBtn');
+      document.getElementById('chk-confirm-text').textContent = t('chkConfirmText');
+    }
+
+    // Catalog sold per individual piece / roll (cheapest single box = 500 DZD + Rolls included)
+    const boxes = [
+      {
+        id: 'bx-1',
+        category: 'box',
+        isRoll: false,
+        pillName: { ar: 'صندوق صغير 20×15', fr: 'Boîte Petite 20×15' },
+        fullName: {
+          ar: 'صندوق شحن كرافت فردي صغير للتجارة الإلكترونية (20×15×10 سم)',
+          fr: 'Caisse Carton Kraft Individuelle E-Commerce (20×15×10 cm)'
+        },
+        dims: { ar: '20 × 15 × 10 سم', fr: '20 × 15 × 10 cm' },
+        wall: { ar: '3 طبقات (B-Flute)', fr: 'Simple cannelure (B)' },
+        ect: 'ECT-32',
+        load: { ar: '12 كجم', fr: '12 kg' },
+        unitPrice: 500, // Cheapest single box = 500 DZD
+        style: 'standard-kraft'
+      },
+      {
+        id: 'bx-2',
+        category: 'box',
+        isRoll: false,
+        pillName: { ar: 'كرتون متوسط 35×25', fr: 'Caisse Moyenne 35×25' },
+        fullName: {
+          ar: 'كرتون شحن فردي متوسط للملابس والطرود (35×25×20 سم)',
+          fr: 'Caisse Carton Individuelle Textile & Colis (35×25×20 cm)'
+        },
+        dims: { ar: '35 × 25 × 20 سم', fr: '35 × 25 × 20 cm' },
+        wall: { ar: '3 طبقات (C-Flute)', fr: 'Cannelure C renforcée' },
+        ect: 'ECT-32',
+        load: { ar: '20 كجم', fr: '20 kg' },
+        unitPrice: 750,
+        style: 'medium-kraft'
+      },
+      {
+        id: 'bx-3',
+        category: 'box',
+        isRoll: false,
+        pillName: { ar: 'مقوى 5 طبقات 50×40', fr: 'Double 5-Plis 50×40' },
+        fullName: {
+          ar: 'كرتون شحن فردي ثقيل مزدوج الجدار 5 طبقات (50×40×30 سم)',
+          fr: 'Caisse Individuelle Lourde Double Cannelure 5 Plis (50×40×30 cm)'
+        },
+        dims: { ar: '50 × 40 × 30 سم', fr: '50 × 40 × 30 cm' },
+        wall: { ar: '5 طبقات (BC-Flute)', fr: 'Double cannelure (BC)' },
+        ect: 'ECT-44',
+        load: { ar: '40 كجم', fr: '40 kg' },
+        unitPrice: 1150,
+        style: 'double-wall'
+      },
+      {
+        id: 'rl-1',
+        category: 'roll',
+        isRoll: true,
+        pillName: { ar: 'رولو كرتون مموج 1.2م', fr: 'Rouleau Ondulé 1,2m' },
+        fullName: {
+          ar: 'رولو كرتون مموج مرن للتغليف وحماية الزوايا (1.2م × 25م)',
+          fr: 'Rouleau Carton Ondulé souple de Protection (1,2m × 25m)'
+        },
+        dims: { ar: 'عرض 120 سم × 25 م', fr: 'Largeur 120 cm × 25 m' },
+        wall: { ar: 'تموج مرن (Flute)', fr: 'Cannelure souple' },
+        ect: 'ROLL-25M',
+        load: { ar: 'لف وحماية مرنة', fr: 'Protection souple' },
+        unitPrice: 2800,
+        style: 'corrugated-roll'
+      },
+      {
+        id: 'rl-2',
+        category: 'roll',
+        isRoll: true,
+        pillName: { ar: 'رولو كرافت تغليف 1م', fr: 'Rouleau Kraft 1m' },
+        fullName: {
+          ar: 'رولو ورق كرافت طبيعي قوي لتغليف الطرود والملء (1م × 50م)',
+          fr: 'Rouleau Papier Kraft Naturel d’Emballage (1m × 50m)'
+        },
+        dims: { ar: 'عرض 100 سم × 50 م', fr: 'Largeur 100 cm × 50 m' },
+        wall: { ar: 'كرافت 120 غ/م²', fr: 'Kraft 120 g/m²' },
+        ect: 'ROLL-50M',
+        load: { ar: 'تغليف وحشو الطرود', fr: 'Emballage & calage' },
+        unitPrice: 2200,
+        style: 'kraft-roll'
+      }
+    ];
+
+    let cart = [
+      {
+        boxId: 'bx-1',
+        qty: 1,
+        unitPrice: 500,
+        isRoll: false
+      }
+    ];
+
+    let wishlist = new Set(['rl-1']);
+    let activeModalBoxId = null;
+    let modalQty = 1;
+
+    function setCategoryFilter(cat) {
+      currentCategoryFilter = cat;
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.classList.remove('bg-charcoal', 'text-white');
+        btn.classList.add('bg-pedestal', 'text-charcoal');
+      });
+      const activeBtn = document.getElementById(`filter-${cat}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-pedestal', 'text-charcoal');
+        activeBtn.classList.add('bg-charcoal', 'text-white');
+      }
+      renderFeaturedCards();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'fr' : 'ar';
+      const isAr = currentLang === 'ar';
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+      const ctaArrow = document.getElementById('hero-cta-arrow');
+      if (ctaArrow) {
+        ctaArrow.style.transform = isAr ? 'rotate(0deg)' : 'rotate(90deg)';
+      }
+
+      const checkoutArrow = document.getElementById('cart-checkout-arrow');
+      if (checkoutArrow) {
+        checkoutArrow.textContent = isAr ? '←' : '→';
+      }
+
+      applyTranslations();
+      renderFeaturedCards();
+      updateCartUI();
+      calcCustomBox();
+
+      if (activeModalBoxId && !document.getElementById('product-modal').classList.contains('hidden')) {
+        openProductModal(activeModalBoxId);
+      }
+
+      showToast(t('langSwitchedToast'));
+    }
+
+    function applyTranslations() {
+      document.getElementById('brand-ar-sub').style.display = currentLang === 'ar' ? 'block' : 'none';
+      document.getElementById('lang-toggle-label').textContent = t('langBtnLabel');
+      document.getElementById('nav-home').textContent = t('navHome');
+      document.getElementById('nav-products').textContent = t('navProducts');
+      document.getElementById('nav-custom').textContent = t('navCustom');
+      document.getElementById('nav-about').textContent = t('navAbout');
+      document.getElementById('nav-cart-label').textContent = t('navCart');
+
+      document.getElementById('stat-1-desc').innerHTML = t('stat1Desc');
+      document.getElementById('stat-2-desc').innerHTML = t('stat2Desc');
+      document.getElementById('hero-kicker').textContent = t('heroKicker');
+      document.getElementById('hero-subhead').textContent = t('heroSubhead');
+      document.getElementById('hero-desc').innerHTML = t('heroDesc');
+      document.getElementById('hero-headline').innerHTML = t('heroHeadline');
+      document.getElementById('hero-cta-text').textContent = t('heroCta');
+
+      document.getElementById('featured-title').textContent = t('featuredTitle');
+      document.getElementById('featured-subtitle').textContent = t('featuredSubtitle');
+      document.getElementById('featured-view-all').textContent = t('featuredViewAll');
+      document.getElementById('filter-all').textContent = t('filterAll');
+      document.getElementById('filter-box').textContent = t('filterBox');
+      document.getElementById('filter-roll').textContent = t('filterRoll');
+
+      document.getElementById('spec-1-title').textContent = t('spec1Title');
+      document.getElementById('spec-1-desc').textContent = t('spec1Desc');
+      document.getElementById('spec-2-title').textContent = t('spec2Title');
+      document.getElementById('spec-2-desc').textContent = t('spec2Desc');
+      document.getElementById('spec-3-title').textContent = t('spec3Title');
+      document.getElementById('spec-3-desc').textContent = t('spec3Desc');
+      document.getElementById('spec-3-btn').textContent = t('spec3Btn');
+
+      document.getElementById('bulk-badge').textContent = t('bulkBadge');
+      document.getElementById('bulk-title').textContent = t('bulkTitle');
+      document.getElementById('bulk-subtitle').textContent = t('bulkSubtitle');
+      document.getElementById('lbl-length').textContent = t('lblLength');
+      document.getElementById('lbl-width').textContent = t('lblWidth');
+      document.getElementById('lbl-height').textContent = t('lblHeight');
+      document.getElementById('lbl-wall').textContent = t('lblWall');
+      document.getElementById('opt-ply-3').textContent = t('optPly3');
+      document.getElementById('opt-ply-5').textContent = t('optPly5');
+      document.getElementById('lbl-print').textContent = t('lblPrint');
+      document.getElementById('opt-print-no').textContent = t('optPrintNo');
+      document.getElementById('opt-print-1').textContent = t('optPrint1');
+      document.getElementById('lbl-qty').textContent = t('lblQty');
+      document.getElementById('lbl-unit-price').textContent = t('lblUnitPrice');
+      document.getElementById('lbl-total-price').textContent = t('lblTotalPrice');
+      document.getElementById('bulk-add-btn').textContent = t('bulkAddBtn');
+
+      document.getElementById('cart-title').textContent = t('cartTitle');
+      document.getElementById('cart-subtitle').textContent = t('cartSubtitle');
+      document.getElementById('cart-boxes-label').textContent = t('cartBoxesLabel');
+      document.getElementById('cart-total-label').textContent = t('cartTotalLabel');
+      document.getElementById('cart-checkout-btn').textContent = t('cartCheckoutBtn');
+    }
+
+    // Realistic Corrugated Kraft Cardboard Boxes & Rolls Studio Illustrations
+    function getBoxStudioRender(style) {
+      if (style === 'medium-kraft') {
+        return `
+          <svg viewBox="0 0 180 130" class="w-36 h-28 mx-auto drop-shadow-[0_10px_10px_rgba(42,45,43,0.12)]">
+            <ellipse cx="90" cy="116" rx="54" ry="8" fill="#2A2D2B" fill-opacity="0.1"/>
+            <polygon points="44,54 90,74 90,114 44,94" fill="#C89D6A"/>
+            <polygon points="90,74 136,54 136,94 90,114" fill="#AD804E"/>
+            <polygon points="90,34 136,54 90,74 44,54" fill="#E6CAA5"/>
+            <polygon points="65,44 71,41 117,61 111,64" fill="#2E9E5B"/>
+            <polygon points="111,64 117,61 117,74 111,77" fill="#217844"/>
+          </svg>
+        `;
+      }
+      if (style === 'double-wall') {
+        return `
+          <svg viewBox="0 0 180 130" class="w-36 h-28 mx-auto drop-shadow-[0_10px_10px_rgba(42,45,43,0.12)]">
+            <ellipse cx="90" cy="116" rx="64" ry="9" fill="#2A2D2B" fill-opacity="0.1"/>
+            <polygon points="32,56 90,80 90,114 32,90" fill="#B88B58"/>
+            <polygon points="90,80 148,56 148,90 90,114" fill="#9C7142"/>
+            <polygon points="90,32 148,56 90,80 32,56" fill="#D8B282"/>
+            <polyline points="54,47 112,71 112,105" fill="none" stroke="#2A2D2B" stroke-width="2.5"/>
+            <polyline points="68,41 126,65 126,99" fill="none" stroke="#2A2D2B" stroke-width="2.5"/>
+          </svg>
+        `;
+      }
+      if (style === 'corrugated-roll') {
+        // Corrugated Cardboard Roll (الرولو المموج)
+        return `
+          <svg viewBox="0 0 180 130" class="w-36 h-28 mx-auto drop-shadow-[0_10px_10px_rgba(42,45,43,0.12)]">
+            <ellipse cx="90" cy="115" rx="58" ry="8" fill="#2A2D2B" fill-opacity="0.1"/>
+            <!-- Roll Cylinder Body -->
+            <path d="M52,38 L128,68 C138,72 138,104 128,108 L52,78 Z" fill="url(#rollBodyGrad)"/>
+            <defs>
+              <linearGradient id="rollBodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E6CAA5"/>
+                <stop offset="50%" stop-color="#C69B68"/>
+                <stop offset="100%" stop-color="#9E7243"/>
+              </linearGradient>
+            </defs>
+            <!-- Corrugated Fluting Texture Lines -->
+            <line x1="70" y1="45" x2="70" y2="85" stroke="#8C6236" stroke-width="1.2" stroke-opacity="0.45"/>
+            <line x1="88" y1="52" x2="88" y2="92" stroke="#8C6236" stroke-width="1.2" stroke-opacity="0.45"/>
+            <line x1="106" y1="59" x2="106" y2="99" stroke="#8C6236" stroke-width="1.2" stroke-opacity="0.45"/>
+            <!-- Left Spiral End Face -->
+            <ellipse cx="52" cy="58" rx="12" ry="20" transform="rotate(-12 52 58)" fill="#D8B282" stroke="#8C6236" stroke-width="1.8"/>
+            <ellipse cx="52" cy="58" rx="5" ry="9" transform="rotate(-12 52 58)" fill="#2A2D2B"/>
+            <!-- Brand Green Band Tag -->
+            <path d="M114,62 L123,66 L123,106 L114,102 Z" fill="#2E9E5B"/>
+          </svg>
+        `;
+      }
+      if (style === 'kraft-roll') {
+        // Natural Kraft Paper Roll (رولو ورق الكرافت)
+        return `
+          <svg viewBox="0 0 180 130" class="w-36 h-28 mx-auto drop-shadow-[0_10px_10px_rgba(42,45,43,0.12)]">
+            <ellipse cx="90" cy="115" rx="56" ry="8" fill="#2A2D2B" fill-opacity="0.1"/>
+            <!-- Smooth Kraft Roll Body -->
+            <path d="M54,42 L126,70 C135,74 135,102 126,106 L54,78 Z" fill="#CFA36E"/>
+            <path d="M54,42 L126,70 C131,72 133,78 133,84 L55,54 Z" fill="#E6CAA5" fill-opacity="0.65"/>
+            <!-- Left Spiral End Face -->
+            <ellipse cx="54" cy="60" rx="11" ry="18" transform="rotate(-12 54 60)" fill="#DFBE93" stroke="#9E7243" stroke-width="1.8"/>
+            <ellipse cx="54" cy="60" rx="4.5" ry="8" transform="rotate(-12 54 60)" fill="#2A2D2B"/>
+            <!-- Charcoal Seal Strap -->
+            <path d="M95,58 L103,61 L103,97 L95,94 Z" fill="#2A2D2B" fill-opacity="0.85"/>
+          </svg>
+        `;
+      }
+      // Default: standard-kraft (500 DZD single box)
+      return `
+        <svg viewBox="0 0 180 130" class="w-36 h-28 mx-auto drop-shadow-[0_10px_10px_rgba(42,45,43,0.12)]">
+          <ellipse cx="90" cy="115" rx="52" ry="8" fill="#2A2D2B" fill-opacity="0.1"/>
+          <polygon points="46,60 90,79 90,112 46,93" fill="#CCA16E"/>
+          <polygon points="90,79 134,60 134,93 90,112" fill="#B28452"/>
+          <polygon points="90,41 134,60 90,79 46,60" fill="#E6CAA5"/>
+          <line x1="68" y1="50" x2="112" y2="69" stroke="#8C6236" stroke-width="2"/>
+        </svg>
+      `;
+    }
+
+    // Render the Featured Studio Cards (filtered by currentCategoryFilter)
+    function renderFeaturedCards() {
+      const grid = document.getElementById('featured-cards-grid');
+      const filtered = boxes.filter(b => currentCategoryFilter === 'all' || b.category === currentCategoryFilter);
+
+      grid.innerHTML = filtered.map(box => {
+        const isWished = wishlist.has(box.id);
+        return `
+          <article 
+            onclick="openProductModal('${box.id}')"
+            class="product-pedestal rounded-[18px] p-3.5 flex flex-col justify-between cursor-pointer select-none group">
+            
+            <!-- Top Row: Dark Charcoal Pill Name + Wishlist Heart -->
+            <div class="flex items-center justify-between gap-2">
+              <span class="bg-charcoal text-white text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full truncate">
+                ${box.pillName[currentLang]}
+              </span>
+              <button 
+                onclick="event.stopPropagation(); toggleWishlist('${box.id}')"
+                class="w-6 h-6 rounded-full bg-white hover:bg-brandgreen-light flex items-center justify-center transition shrink-0 cursor-pointer"
+                aria-label="Wishlist">
+                <svg class="w-3.5 h-3.5 ${isWished ? 'text-brandgreen fill-brandgreen' : 'text-charcoal/40'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Center Studio Kraft Box / Roll Render -->
+            <div class="my-2 transform group-hover:scale-105 transition-transform duration-300">
+              ${getBoxStudioRender(box.style)}
+            </div>
+
+            <!-- Bottom Centered Single-Piece / Roll Price in DZD -->
+            <div class="text-center pt-1">
+              <div class="font-display font-extrabold text-sm sm:text-[15px] text-charcoal">
+                ${formatDZD(box.unitPrice)}
+              </div>
+              <div class="text-[10px] font-medium text-charcoal/60">
+                ${box.isRoll ? t('perRollLabel') : t('perPieceLabel')}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleWishlist(boxId) {
+      if (wishlist.has(boxId)) {
+        wishlist.delete(boxId);
+        showToast(t('wishlistRemoved'));
+      } else {
+        wishlist.add(boxId);
+        showToast(t('wishlistAdded'));
+      }
+      const dot = document.getElementById('wishlist-dot');
+      if (wishlist.size > 0) dot.classList.remove('hidden');
+      else dot.classList.add('hidden');
+      renderFeaturedCards();
+    }
+
+    // Open Product Quick-View Modal (Single piece / roll quantity)
+    function openProductModal(boxId) {
+      const box = boxes.find(b => b.id === boxId);
+      if (!box) return;
+      activeModalBoxId = boxId;
+      modalQty = 1;
+
+      const modal = document.getElementById('product-modal');
+      const content = document.getElementById('modal-content');
+
+      content.innerHTML = `
+        <div class="bg-pedestal rounded-2xl p-4 mb-4">
+          ${getBoxStudioRender(box.style)}
+        </div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="bg-brandgreen text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">${box.wall[currentLang]}</span>
+          <span class="bg-kraft-light/50 text-charcoal text-[11px] font-bold px-2.5 py-0.5 rounded-full">${box.ect}</span>
+        </div>
+        <h3 class="font-display font-black text-xl text-charcoal mt-1">${box.fullName[currentLang]}</h3>
+        
+        <div class="grid grid-cols-3 gap-2 my-4 bg-white rounded-xl p-3 border border-charcoal/10 text-xs">
+          <div>
+            <span class="text-charcoal/55 block">${t('dimsLabel')}</span>
+            <strong class="text-charcoal">${box.dims[currentLang]}</strong>
+          </div>
+          <div>
+            <span class="text-charcoal/55 block">${t('loadLabel')}</span>
+            <strong class="text-charcoal">${box.load[currentLang]}</strong>
+          </div>
+          <div>
+            <span class="text-charcoal/55 block">${t('priceLabel')}</span>
+            <strong class="text-brandgreen">${formatDZD(box.unitPrice)}</strong>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 mt-4">
+          <div class="flex items-center bg-white border border-charcoal/15 rounded-full px-2 py-1">
+            <button onclick="updateModalQty(-1)" class="w-7 h-7 rounded-full hover:bg-pedestal font-bold cursor-pointer">-</button>
+            <span id="modal-qty-label" class="px-3 text-xs font-extrabold">${t('unitCountLabel', 1, box.isRoll)}</span>
+            <button onclick="updateModalQty(1)" class="w-7 h-7 rounded-full hover:bg-pedestal font-bold cursor-pointer">+</button>
+          </div>
+
+          <button onclick="confirmAddModalToCart()" class="flex-1 bg-charcoal hover:bg-brandgreen text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-full transition flex items-center justify-between gap-2 cursor-pointer">
+            <span>${t('addToCartBtn')}</span>
+            <span id="modal-total-price" class="bg-white text-charcoal px-2.5 py-0.5 rounded-full text-xs font-black">${formatDZD(box.unitPrice)}</span>
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function updateModalQty(delta) {
+      const box = boxes.find(b => b.id === activeModalBoxId);
+      if (!box) return;
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById('modal-qty-label').textContent = t('unitCountLabel', modalQty, box.isRoll);
+      document.getElementById('modal-total-price').textContent = formatDZD(modalQty * box.unitPrice);
+    }
+
+    function confirmAddModalToCart() {
+      const box = boxes.find(b => b.id === activeModalBoxId);
+      if (!box) return;
+
+      const existing = cart.find(c => c.boxId === box.id);
+      if (existing) {
+        existing.qty += modalQty;
+      } else {
+        cart.push({
+          boxId: box.id,
+          qty: modalQty,
+          unitPrice: box.unitPrice,
+          isRoll: box.isRoll
+        });
+      }
+
+      updateCartUI();
+      closeProductModal();
+      showToast(t('addedUnitsToast', modalQty, box.isRoll));
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Custom Box Calculator Modal (Algerian Dinar rates)
+    function openBulkModal() {
+      calcCustomBox();
+      const modal = document.getElementById('bulk-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBulkModal() {
+      const modal = document.getElementById('bulk-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function calcCustomBox() {
+      const l = Math.max(10, parseFloat(document.getElementById('cust-l').value) || 40);
+      const w = Math.max(10, parseFloat(document.getElementById('cust-w').value) || 30);
+      const h = Math.max(5, parseFloat(document.getElementById('cust-h').value) || 25);
+      const ply = document.getElementById('cust-ply').value;
+      const printFee = parseInt(document.getElementById('cust-print').value) || 0;
+      const qty = Math.max(1, parseInt(document.getElementById('cust-qty').value) || 1);
+
+      const areaSqm = ((2 * (l + w) + 4) / 100) * ((h + w + 2) / 100);
+      const ratePerSqm = ply === '5' ? 620 : 420;
+      const computedUnit = Math.round(areaSqm * ratePerSqm) + printFee;
+      const unit = Math.max(MIN_SINGLE_BOX_PRICE, computedUnit);
+      const total = unit * qty;
+
+      document.getElementById('cust-unit-out').textContent = formatDZD(unit);
+      document.getElementById('cust-total-out').textContent = formatDZD(total);
+      return { l, w, h, ply, printed: printFee > 0, qty, unit, total };
+    }
+
+    function addCustomToCart() {
+      const spec = calcCustomBox();
+      cart.push({
+        isCustom: true,
+        customSpec: spec,
+        qty: spec.qty,
+        unitPrice: spec.unit,
+        isRoll: false
+      });
+      updateCartUI();
+      closeBulkModal();
+      toggleCart(true);
+      showToast(t('addedCustomToast', spec.qty));
+    }
+
+    // Cart Drawer Management (Single Pieces & Rolls)
+    function updateCartUI() {
+      const list = document.getElementById('cart-items-list');
+      const countNav = document.getElementById('nav-cart-count');
+      const totalBoxesEl = document.getElementById('cart-boxes-count');
+      const totalAmountEl = document.getElementById('cart-total-amount');
+      const shipText = document.getElementById('shipping-status-text');
+      const shipPct = document.getElementById('shipping-progress-pct');
+
+      countNav.textContent = cart.length;
+
+      const totalUnits = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + (item.qty * item.unitPrice), 0);
+
+      totalBoxesEl.textContent = `${totalUnits.toLocaleString()} ${t('itemUnitWord')}`;
+      totalAmountEl.textContent = formatDZD(totalAmount);
+
+      const pct = Math.min(100, Math.round((totalAmount / FREE_SHIPPING_THRESHOLD) * 100));
+      shipPct.textContent = `${pct}%`;
+      if (totalAmount >= FREE_SHIPPING_THRESHOLD) {
+        shipText.textContent = t('shippingUnlocked');
+      } else {
+        shipText.textContent = t('shippingRemaining', formatDZD(FREE_SHIPPING_THRESHOLD - totalAmount));
+      }
+
+      if (cart.length === 0) {
+        list.innerHTML = `<div class="text-center py-12 text-xs text-charcoal/60">${t('emptyCart')}</div>`;
+        refreshOrderPreview();
+        return;
+      }
+
+      list.innerHTML = cart.map((item, idx) => {
+        const info = getItemDisplayInfo(item);
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border border-charcoal/10 flex items-center justify-between gap-3">
+            <div>
+              <h4 class="font-display font-bold text-xs sm:text-sm text-charcoal">${info.title}</h4>
+              <p class="text-[11px] text-charcoal/60 mt-0.5">${info.subtitle}</p>
+              <div class="font-bold text-xs text-brandgreen mt-1">${formatDZD(item.qty * item.unitPrice)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 bg-pedestal rounded-full px-2 py-1">
+              <button onclick="changeCartItem(${idx}, -1)" class="w-6 h-6 rounded-full bg-white text-xs font-bold cursor-pointer">-</button>
+              <span class="text-xs font-extrabold px-1.5">${item.qty}</span>
+              <button onclick="changeCartItem(${idx}, 1)" class="w-6 h-6 rounded-full bg-white text-xs font-bold cursor-pointer">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      refreshOrderPreview();
+    }
+
+    function changeCartItem(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function toggleCart(show) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      if (show) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('-translate-x-[120%]');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('-translate-x-[120%]');
+      }
+    }
+
+    function completeCheckout() {
+      if (cart.length === 0) {
+        showToast(t('emptyCartToast'));
+        return;
+      }
+      const orderId = Math.floor(10000 + Math.random() * 90000);
+      cart = [];
+      updateCartUI();
+      toggleCart(false);
+      showToast(t('orderSuccessToast', orderId));
+    }
+
+    function setActiveNav(el, targetId) {
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.classList.remove('bg-charcoal', 'text-white');
+        btn.classList.add('text-charcoal/75');
+      });
+      el.classList.add('bg-charcoal', 'text-white');
+      el.classList.remove('text-charcoal/75');
+      scrollToSection(targetId);
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'bg-charcoal text-white text-xs font-semibold px-4 py-3 rounded-full shadow-lg flex items-center gap-2 transition-opacity duration-300';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-brandgreen"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      currentOrderSerial = generateSerialNumber();
+      applyTranslations();
+      renderFeaturedCards();
+      updateCartUI();
+      document.getElementById('wishlist-dot').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
