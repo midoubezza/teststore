@@ -180,7 +180,7 @@
           <svg class="w-4 h-4 text-kraft-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
           </svg>
-          <span><span id="nav-cart-label">السلة</span>(<span id="nav-cart-count" class="text-brandgreen">1</span>)</span>
+          <span><span id="nav-cart-label">السلة</span>(<span id="nav-cart-count" class="text-brandgreen">0</span>)</span>
         </button>
 
         <!-- Wishlist Button -->
@@ -347,6 +347,15 @@
     </section>
 
     <!-- 3. FEATURED COLLECTION SECTION (5-Card Studio Grid + Filter Tabs for Single Boxes & Rolls) -->
+    <!-- منتجات يضيفها صاحب المتجر من بوت تيليجرام -->
+    <section id="shop-section" class="hidden mt-6 sm:mt-8 pt-4 relative z-20">
+      <div class="mb-4">
+        <h2 id="shop-title" class="font-display font-extrabold text-xl sm:text-2xl text-charcoal leading-tight"></h2>
+        <p id="shop-subtitle" class="text-xs text-charcoal/65 mt-0.5"></p>
+      </div>
+      <div id="shop-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+    </section>
+
     <section id="featured-section" class="mt-6 sm:mt-8 pt-4 relative z-20">
       
       <!-- Section Header -->
@@ -401,10 +410,10 @@
 
     <div class="bg-pedestal/80 rounded-2xl p-4 border border-charcoal/5 flex items-center gap-3.5">
       <div class="w-10 h-10 rounded-xl bg-brandgreen text-white flex items-center justify-center shrink-0 font-display font-black text-sm">
-        58
+        69
       </div>
       <div>
-        <h3 id="spec-2-title" class="font-display font-bold text-sm text-charcoal">توصيل سريع عبر 58 ولاية</h3>
+        <h3 id="spec-2-title" class="font-display font-bold text-sm text-charcoal">توصيل سريع عبر 69 ولاية</h3>
         <p id="spec-2-desc" class="text-[11px] text-charcoal/70 mt-0.5">تُشحن الكراتين مطوية ومربوطة لتوفير 85% من مساحة التخزين.</p>
       </div>
     </div>
@@ -631,11 +640,6 @@
           <pre id="chk-message-preview" class="text-[11px] leading-relaxed whitespace-pre-wrap font-sans bg-pedestal/70 rounded-xl p-3 text-charcoal/90 max-h-40 overflow-y-auto select-all"></pre>
         </div>
 
-        <!-- Action Buttons: Confirm via WhatsApp + Copy Message + Copy Telegram Payload -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="copyOrderMessage()" id="chk-copy-msg-btn" class="flex-1 sm:flex-initial bg-pedestal hover:bg-charcoal hover:text-white text-charcoal text-xs font-bold px-3.5 py-3 rounded-full transition cursor-pointer">
-              نسخ الرسالة
         <!-- Action Buttons: Confirm via WhatsApp + Copy Message -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
           <button type="button" onclick="copyOrderMessage()" id="chk-copy-msg-btn" class="bg-pedestal hover:bg-charcoal hover:text-white text-charcoal text-xs font-bold px-4 py-3.5 rounded-full transition cursor-pointer">
@@ -657,7 +661,9 @@
     // MERCHANT CONFIGURATION (Update WhatsApp Number in international format without '+')
     // Example for Algeria: '213550000000'
     // =====================================================================
-    const MERCHANT_WHATSAPP_PHONE = '213557053130';
+    const MERCHANT_WHATSAPP_PHONE = '213557053130'; // ضع رقم واتساب المتجر هنا بالصيغة الدولية دون + (مثال: 213XXXXXXXXX)
+    // رابط Google Apps Script (ينتهي بـ /exec) الذي يقدم المنتجات التي تضيفها من بوت تيليجرام.
+    const PRODUCTS_API_URL = '';
     const MERCHANT_BRAND_NAME = "BOÎTE D'EMBALLAGE";
 
     let currentLang = 'ar';
@@ -690,7 +696,7 @@
         filterRoll: 'الرولو (Rouleaux)',
         spec1Title: 'مقاومة سحق معتمدة ECT-32 / 44',
         spec1Desc: 'تحمل تكديس رأسي آمن في المستودعات وشاحنات النقل.',
-        spec2Title: 'توصيل سريع عبر 58 ولاية',
+        spec2Title: 'توصيل سريع عبر 69 ولاية',
         spec2Desc: 'إمكانية طلب قطعة واحدة أو عدة قطع ورولو دون قيود.',
         spec3Title: 'طباعة شعار متجرك وتفصيل خاص',
         spec3Desc: 'اطلب مقاسك الخاص بالقطعة ابتداءً من 500 دج.',
@@ -793,7 +799,7 @@
         filterRoll: 'Rouleaux (رولو)',
         spec1Title: 'Résistance certifiée ECT-32 / 44',
         spec1Desc: 'Gerbage vertical sécurisé en entrepôt et transport longue distance.',
-        spec2Title: 'Livraison rapide 58 Wilayas',
+        spec2Title: 'Livraison rapide 69 Wilayas',
         spec2Desc: 'Commande flexible à l’unité ou en rouleaux selon vos besoins.',
         spec3Title: 'Impression logo & format sur-mesure',
         spec3Desc: 'Commandez vos dimensions exactes dès 500 DZD/pièce.',
@@ -894,7 +900,7 @@
       const yyyy = now.getFullYear();
       const mm = String(now.getMonth() + 1).padStart(2, '0');
       const dd = String(now.getDate()).padStart(2, '0');
-      const rand = Math.floor(1000 + Math.random() * 9000);
+      const rand = String(10000 + crypto.getRandomValues(new Uint32Array(1))[0] % 90000);
       return `BTE-${yyyy}${mm}${dd}-${rand}`;
     }
 
@@ -924,7 +930,7 @@
       const box = boxes.find(b => b.id === item.boxId);
       return {
         title: box.pillName[currentLang],
-        subtitle: `${box.dims[currentLang]} • ${box.isRoll ? t('perRollLabel') : t('perPieceLabel')}`
+        subtitle: box.isShop ? t('perPieceLabel') : `${box.dims[currentLang]} • ${box.isRoll ? t('perRollLabel') : t('perPieceLabel')}`
       };
     }
 
@@ -1078,6 +1084,10 @@
       const payload = buildOrderPayload();
       const message = buildWhatsAppMessage(payload);
       const cleanPhone = String(MERCHANT_WHATSAPP_PHONE).replace(/[^\d]/g, '');
+      if (!cleanPhone) {
+        showToast('رقم واتساب المتجر غير مضبوط في الكود');
+        return;
+      }
       const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
 
       window.open(waUrl, '_blank', 'noopener,noreferrer');
@@ -1271,14 +1281,7 @@
       }
     ];
 
-    let cart = [
-      {
-        boxId: 'bx-1',
-        qty: 1,
-        unitPrice: 500,
-        isRoll: false
-      }
-    ];
+    let cart = [];
 
     let wishlist = new Set(['rl-1']);
     let activeModalBoxId = null;
@@ -1298,89 +1301,63 @@
       renderFeaturedCards();
     }
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'ar' ? 'fr' : 'ar';
-      const isAr = currentLang === 'ar';
+    /* ───── منتجات المتجر (من بوت تيليجرام) ───── */
+    const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const photoUrl = id => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w900`;
+    const shopText = {
+      ar: { title: 'وصل حديثاً', sub: 'منتجات مختارة من متجرنا', fresh: 'جديد' },
+      fr: { title: 'Nouveautés', sub: 'Une sélection de notre boutique', fresh: 'Nouveau' }
+    };
 
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
-
-      const ctaArrow = document.getElementById('hero-cta-arrow');
-      if (ctaArrow) {
-        ctaArrow.style.transform = isAr ? 'rotate(0deg)' : 'rotate(90deg)';
-      }
-
-      const checkoutArrow = document.getElementById('cart-checkout-arrow');
-      if (checkoutArrow) {
-        checkoutArrow.textContent = isAr ? '←' : '→';
-      }
-
-      applyTranslations();
-      renderFeaturedCards();
-      updateCartUI();
-      calcCustomBox();
-
-      if (activeModalBoxId && !document.getElementById('product-modal').classList.contains('hidden')) {
-        openProductModal(activeModalBoxId);
-      }
-
-      showToast(t('langSwitchedToast'));
+    function loadShopProducts() {
+      if (!PRODUCTS_API_URL) return;
+      fetch(PRODUCTS_API_URL)
+        .then(r => r.json())
+        .then(data => {
+          (data.products || []).forEach(p => {
+            const images = (Array.isArray(p.images) ? p.images : []).filter(i => /^[\w-]{10,}$/.test(i)).slice(0, 5);
+            const price = Number(p.price), name = String(p.name || '').slice(0, 60);
+            if (!images.length || !(price > 0) || !name || !/^\w+$/.test(p.id)) return;
+            const age = (Date.now() - new Date(String(p.date).slice(0, 10)).getTime()) / 864e5;
+            boxes.push({
+              id: `sp-${p.id}`, category: 'shop', isShop: true, isRoll: false, images, isNew: age < 14,
+              pillName: { ar: name, fr: name }, fullName: { ar: name, fr: name }, dims: { ar: '', fr: '' }, unitPrice: price
+            });
+          });
+          renderShop();
+        })
+        .catch(err => console.warn('products not loaded', err));
     }
 
-    function applyTranslations() {
-      document.getElementById('brand-ar-sub').style.display = currentLang === 'ar' ? 'block' : 'none';
-      document.getElementById('lang-toggle-label').textContent = t('langBtnLabel');
-      document.getElementById('nav-home').textContent = t('navHome');
-      document.getElementById('nav-products').textContent = t('navProducts');
-      document.getElementById('nav-custom').textContent = t('navCustom');
-      document.getElementById('nav-about').textContent = t('navAbout');
-      document.getElementById('nav-cart-label').textContent = t('navCart');
+    function renderShop() {
+      const items = boxes.filter(b => b.isShop);
+      document.getElementById('shop-section').classList.toggle('hidden', !items.length);
+      const c = shopText[currentLang];
+      document.getElementById('shop-title').textContent = c.title;
+      document.getElementById('shop-subtitle').textContent = c.sub;
+      document.getElementById('shop-grid').innerHTML = items.map(b => `
+        <article onclick="openProductModal('${b.id}')" class="group cursor-pointer select-none bg-white rounded-[20px] border border-charcoal/10 overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+          <div class="relative aspect-square bg-pedestal overflow-hidden">
+            <img src="${photoUrl(b.images[0])}" alt="${esc(b.fullName[currentLang])}" loading="lazy" referrerpolicy="no-referrer"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.opacity=0"/>
+            ${b.isNew ? `<span class="absolute top-2 start-2 bg-limearrow text-charcoal text-[10px] font-extrabold px-2.5 py-1 rounded-full">${c.fresh}</span>` : ''}
+            ${b.images.length > 1 ? `<span class="absolute bottom-2 end-2 bg-charcoal/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${b.images.length} 📷</span>` : ''}
+          </div>
+          <div class="p-3">
+            <h3 class="font-display font-bold text-[13px] sm:text-sm text-charcoal leading-snug line-clamp-2"><bdi>${esc(b.fullName[currentLang])}</bdi></h3>
+            <div class="mt-2 flex items-center justify-between gap-2">
+              <span class="font-display font-black text-sm sm:text-base text-brandgreen">${formatDZD(b.unitPrice)}</span>
+              <span class="w-7 h-7 rounded-full bg-charcoal text-white flex items-center justify-center text-base font-bold group-hover:bg-brandgreen transition">+</span>
+            </div>
+          </div>
+        </article>`).join('');
+    }
 
-      document.getElementById('stat-1-desc').innerHTML = t('stat1Desc');
-      document.getElementById('stat-2-desc').innerHTML = t('stat2Desc');
-      document.getElementById('hero-kicker').textContent = t('heroKicker');
-      document.getElementById('hero-subhead').textContent = t('heroSubhead');
-      document.getElementById('hero-desc').innerHTML = t('heroDesc');
-      document.getElementById('hero-headline').innerHTML = t('heroHeadline');
-      document.getElementById('hero-cta-text').textContent = t('heroCta');
-
-      document.getElementById('featured-title').textContent = t('featuredTitle');
-      document.getElementById('featured-subtitle').textContent = t('featuredSubtitle');
-      document.getElementById('featured-view-all').textContent = t('featuredViewAll');
-      document.getElementById('filter-all').textContent = t('filterAll');
-      document.getElementById('filter-box').textContent = t('filterBox');
-      document.getElementById('filter-roll').textContent = t('filterRoll');
-
-      document.getElementById('spec-1-title').textContent = t('spec1Title');
-      document.getElementById('spec-1-desc').textContent = t('spec1Desc');
-      document.getElementById('spec-2-title').textContent = t('spec2Title');
-      document.getElementById('spec-2-desc').textContent = t('spec2Desc');
-      document.getElementById('spec-3-title').textContent = t('spec3Title');
-      document.getElementById('spec-3-desc').textContent = t('spec3Desc');
-      document.getElementById('spec-3-btn').textContent = t('spec3Btn');
-
-      document.getElementById('bulk-badge').textContent = t('bulkBadge');
-      document.getElementById('bulk-title').textContent = t('bulkTitle');
-      document.getElementById('bulk-subtitle').textContent = t('bulkSubtitle');
-      document.getElementById('lbl-length').textContent = t('lblLength');
-      document.getElementById('lbl-width').textContent = t('lblWidth');
-      document.getElementById('lbl-height').textContent = t('lblHeight');
-      document.getElementById('lbl-wall').textContent = t('lblWall');
-      document.getElementById('opt-ply-3').textContent = t('optPly3');
-      document.getElementById('opt-ply-5').textContent = t('optPly5');
-      document.getElementById('lbl-print').textContent = t('lblPrint');
-      document.getElementById('opt-print-no').textContent = t('optPrintNo');
-      document.getElementById('opt-print-1').textContent = t('optPrint1');
-      document.getElementById('lbl-qty').textContent = t('lblQty');
-      document.getElementById('lbl-unit-price').textContent = t('lblUnitPrice');
-      document.getElementById('lbl-total-price').textContent = t('lblTotalPrice');
-      document.getElementById('bulk-add-btn').textContent = t('bulkAddBtn');
-
-      document.getElementById('cart-title').textContent = t('cartTitle');
-      document.getElementById('cart-subtitle').textContent = t('cartSubtitle');
-      document.getElementById('cart-boxes-label').textContent = t('cartBoxesLabel');
-      document.getElementById('cart-total-label').textContent = t('cartTotalLabel');
-      document.getElementById('cart-checkout-btn').textContent = t('cartCheckoutBtn');
+    function shopGallery(box) {
+      return `<img id="shop-main-img" src="${photoUrl(box.images[0])}" alt="" referrerpolicy="no-referrer" class="w-full aspect-square object-cover rounded-xl bg-white"/>
+        ${box.images.length > 1 ? `<div class="flex gap-2 mt-2 overflow-x-auto">${box.images.map(i => `
+          <img src="${photoUrl(i)}" alt="" loading="lazy" referrerpolicy="no-referrer" onclick="document.getElementById('shop-main-img').src=this.src"
+            class="w-14 h-14 rounded-lg object-cover border-2 border-white cursor-pointer shrink-0"/>`).join('')}</div>` : ''}`;
     }
 
     // Realistic Corrugated Kraft Cardboard Boxes & Rolls Studio Illustrations
@@ -1466,7 +1443,7 @@
     // Render the Featured Studio Cards (filtered by currentCategoryFilter)
     function renderFeaturedCards() {
       const grid = document.getElementById('featured-cards-grid');
-      const filtered = boxes.filter(b => currentCategoryFilter === 'all' || b.category === currentCategoryFilter);
+      const filtered = boxes.filter(b => !b.isShop && (currentCategoryFilter === 'all' || b.category === currentCategoryFilter));
 
       grid.innerHTML = filtered.map(box => {
         const isWished = wishlist.has(box.id);
@@ -1507,6 +1484,7 @@
           </article>
         `;
       }).join('');
+      renderShop();
     }
 
     function toggleWishlist(boxId) {
@@ -1535,23 +1513,23 @@
 
       content.innerHTML = `
         <div class="bg-pedestal rounded-2xl p-4 mb-4">
-          ${getBoxStudioRender(box.style)}
+          ${box.isShop ? shopGallery(box) : getBoxStudioRender(box.style)}
         </div>
-        <div class="flex items-center gap-2 mb-1">
-          <span class="bg-brandgreen text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">${box.wall[currentLang]}</span>
+        <div class="${box.isShop ? 'hidden' : 'flex'} items-center gap-2 mb-1">
+          <span class="bg-brandgreen text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">${box.isShop ? '' : box.wall[currentLang]}</span>
           <span class="bg-kraft-light/50 text-charcoal text-[11px] font-bold px-2.5 py-0.5 rounded-full">${box.ect}</span>
         </div>
-        <h3 class="font-display font-black text-xl text-charcoal mt-1">${box.fullName[currentLang]}</h3>
+        <h3 class="font-display font-black text-xl text-charcoal mt-1"><bdi>${box.isShop ? esc(box.fullName[currentLang]) : box.fullName[currentLang]}</bdi></h3>
         
-        <div class="grid grid-cols-3 gap-2 my-4 bg-white rounded-xl p-3 border border-charcoal/10 text-xs">
-          <div>
+        <div class="grid ${box.isShop ? 'grid-cols-1' : 'grid-cols-3'} gap-2 my-4 bg-white rounded-xl p-3 border border-charcoal/10 text-xs">
+          ${box.isShop ? '' : `<div>
             <span class="text-charcoal/55 block">${t('dimsLabel')}</span>
             <strong class="text-charcoal">${box.dims[currentLang]}</strong>
           </div>
           <div>
             <span class="text-charcoal/55 block">${t('loadLabel')}</span>
             <strong class="text-charcoal">${box.load[currentLang]}</strong>
-          </div>
+          </div>`}
           <div>
             <span class="text-charcoal/55 block">${t('priceLabel')}</span>
             <strong class="text-brandgreen">${formatDZD(box.unitPrice)}</strong>
@@ -1668,7 +1646,7 @@
       const shipText = document.getElementById('shipping-status-text');
       const shipPct = document.getElementById('shipping-progress-pct');
 
-      countNav.textContent = cart.length;
+      countNav.textContent = cart.reduce((n, i) => n + i.qty, 0);
 
       const totalUnits = cart.reduce((sum, item) => sum + item.qty, 0);
       const totalAmount = cart.reduce((sum, item) => sum + (item.qty * item.unitPrice), 0);
@@ -1732,15 +1710,7 @@
     }
 
     function completeCheckout() {
-      if (cart.length === 0) {
-        showToast(t('emptyCartToast'));
-        return;
-      }
-      const orderId = Math.floor(10000 + Math.random() * 90000);
-      cart = [];
-      updateCartUI();
-      toggleCart(false);
-      showToast(t('orderSuccessToast', orderId));
+      openCheckoutModal();
     }
 
     function setActiveNav(el, targetId) {
@@ -1774,6 +1744,7 @@
       currentOrderSerial = generateSerialNumber();
       applyTranslations();
       renderFeaturedCards();
+      loadShopProducts();
       updateCartUI();
       document.getElementById('wishlist-dot').classList.remove('hidden');
     });
