@@ -1,4 +1,22 @@
 {
  "whatsapp": "213557053130",
- "products": []
+ "products": [
+  {
+   "id": "p0407a4b6",
+   "date": "2026-12-11 19:39",
+   "name": "علبة هدايا بشكل قلب",
+   "dims": "8*20*20",
+   "category": "box",
+   "price": 750,
+   "images": [
+    "p0407a4b6-1.jpg"
+   ],
+   "variants": [
+    {
+     "name": "ابيض",
+     "image": "p0407a4b6-v1.jpg"
+    }
+   ]
+  }
+ ]
 }
