@@ -1,5 +1,25 @@
 {
  "whatsapp": "213557053130",
- "categories": [],
- "products": []
+ "categories": [
+  "كراتين"
+ ],
+ "products": [
+  {
+   "id": "p31716d75",
+   "date": "2026-12-13 11:26",
+   "name": "علبة هدايا مع شكل هندي",
+   "dims": "20*20*5",
+   "category": "كراتين",
+   "price": 750,
+   "images": [
+    "p31716d75-1.jpg"
+   ],
+   "variants": [
+    {
+     "name": "ابيض",
+     "image": "p31716d75-v1.jpg"
+    }
+   ]
+  }
+ ]
 }
