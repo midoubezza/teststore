@@ -1155,7 +1155,7 @@
           <div class="relative aspect-[4/5] bg-pedestal overflow-hidden">
             <img src="${esc(shown)}" alt="${esc(b.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.opacity=0"/>
             <div class="absolute top-2.5 start-2.5 flex flex-col gap-1.5 items-start">
-              ${b.oldPrice ? `<span class="bg-charcoal text-limearrow text-[10px] sm:text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow">${u.sale} ⁦-${salePct(b)}%⁩</span>` : ''}
+              ${b.oldPrice ? `<span class="bg-charcoal text-limearrow text-[10px] sm:text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow">${u.sale} <bdi dir="ltr">-${salePct(b)}%</bdi></span>` : ''}
               ${b.isNew ? `<span class="bg-limearrow text-charcoal text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow">${u.fresh}</span>` : ''}
             </div>
             <button onclick="event.stopPropagation(); toggleWishlist('${b.id}')" class="absolute top-2.5 end-2.5 w-8 h-8 rounded-full bg-white/95 hover:bg-brandgreen-light flex items-center justify-center shadow transition cursor-pointer" aria-label="Wishlist">
