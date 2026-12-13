@@ -114,7 +114,7 @@
 <body class="min-h-screen flex flex-col items-center justify-between selection:bg-brandgreen selection:text-white">
 
   <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-4 inset-x-0 z-[60] flex flex-col items-center gap-2 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
   <!-- MAIN FULL-SCREEN EDITORIAL SHOWCASE CONTAINER                           -->
@@ -338,6 +338,21 @@
 
     </section>
 
+    <!-- أحدث المنتجات في الواجهة -->
+    <section id="latest-section" class="hidden mt-8 sm:mt-10 relative z-20 scroll-mt-4">
+      <div class="flex items-end justify-between gap-3 mb-3.5">
+        <h2 id="latest-title" class="font-display font-black text-xl sm:text-2xl text-charcoal"></h2>
+        <button id="latest-all" onclick="scrollToSection('featured-section')" class="text-xs font-bold text-brandgreen hover:underline cursor-pointer"></button>
+      </div>
+      <div id="latest-row" class="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory pb-3 -mx-1 px-1" style="scrollbar-width:thin"></div>
+    </section>
+
+    <!-- تصفح حسب النوع -->
+    <section id="cats-section" class="hidden mt-8 sm:mt-10 relative z-20 scroll-mt-4">
+      <h2 id="cats-title" class="font-display font-black text-xl sm:text-2xl text-charcoal mb-4"></h2>
+      <div id="cats-row" class="flex flex-wrap gap-3 sm:gap-6"></div>
+    </section>
+
     <!-- المنتجات: يضيفها التاجر من بوت تيليجرام وتظهر هنا تلقائيًا -->
     <section id="featured-section" class="mt-10 sm:mt-14 pt-4 relative z-20 scroll-mt-4">
       <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
@@ -497,36 +512,26 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-1 gap-3.5">
           <div>
-            <label id="chk-lbl-wilaya" class="block text-xs font-bold text-charcoal mb-1">الولاية والعنوان بالتفصيل *</label>
-            <input type="text" id="chk-wilaya" required oninput="refreshOrderPreview()" placeholder="مثال: باتنة - وسط المدينة، حي..." class="w-full bg-white border border-charcoal/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:border-brandgreen"/>
-          </div>
-          <div>
-            <label id="chk-lbl-paid" class="block text-xs font-bold text-charcoal mb-1">المبلغ المدفوع / التسبيق (اختياري - دج)</label>
-            <input type="number" id="chk-paid" min="0" step="50" value="0" oninput="refreshOrderPreview()" class="w-full bg-white border border-charcoal/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:border-brandgreen"/>
+            <label id="chk-lbl-wilaya" class="block text-xs font-bold text-charcoal mb-1">الولاية *</label>
+            <input type="text" id="chk-wilaya" list="wilaya-list" required oninput="refreshOrderPreview()" placeholder="مثال: 05 - باتنة" class="w-full bg-white border border-charcoal/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:border-brandgreen"/>
+            <datalist id="wilaya-list"><option value="01 - أدرار"><option value="02 - الشلف"><option value="03 - الأغواط"><option value="04 - أم البواقي"><option value="05 - باتنة"><option value="06 - بجاية"><option value="07 - بسكرة"><option value="08 - بشار"><option value="09 - البليدة"><option value="10 - البويرة"><option value="11 - تمنراست"><option value="12 - تبسة"><option value="13 - تلمسان"><option value="14 - تيارت"><option value="15 - تيزي وزو"><option value="16 - الجزائر"><option value="17 - الجلفة"><option value="18 - جيجل"><option value="19 - سطيف"><option value="20 - سعيدة"><option value="21 - سكيكدة"><option value="22 - سيدي بلعباس"><option value="23 - عنابة"><option value="24 - قالمة"><option value="25 - قسنطينة"><option value="26 - المدية"><option value="27 - مستغانم"><option value="28 - المسيلة"><option value="29 - معسكر"><option value="30 - ورقلة"><option value="31 - وهران"><option value="32 - البيض"><option value="33 - إيليزي"><option value="34 - برج بوعريريج"><option value="35 - بومرداس"><option value="36 - الطارف"><option value="37 - تندوف"><option value="38 - تيسمسيلت"><option value="39 - الوادي"><option value="40 - خنشلة"><option value="41 - سوق أهراس"><option value="42 - تيبازة"><option value="43 - ميلة"><option value="44 - عين الدفلى"><option value="45 - النعامة"><option value="46 - عين تموشنت"><option value="47 - غرداية"><option value="48 - غليزان"><option value="49 - تيميمون"><option value="50 - برج باجي مختار"><option value="51 - أولاد جلال"><option value="52 - بني عباس"><option value="53 - عين صالح"><option value="54 - عين قزام"><option value="55 - تقرت"><option value="56 - جانت"><option value="57 - المغير"><option value="58 - المنيعة"><option value="أفلو"><option value="بريكة"><option value="القنطرة"><option value="بئر العاتر"><option value="العريشة"><option value="قصر الشلالة"><option value="عين وسارة"><option value="مسعد"><option value="قصر البخاري"><option value="بوسعادة"><option value="الأبيض سيدي الشيخ"></datalist>
+            <label id="chk-lbl-address" class="block text-xs font-bold text-charcoal mb-1 mt-3">العنوان الكامل *</label>
+            <input type="text" id="chk-address" required oninput="refreshOrderPreview()" placeholder="البلدية، الحي، الشارع، رقم المنزل" class="w-full bg-white border border-charcoal/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:border-brandgreen"/>
           </div>
         </div>
 
-        <div>
+
+                <div>
           <label id="chk-lbl-notes" class="block text-xs font-bold text-charcoal mb-1">ملاحظات إضافية للشحن أو الطباعة</label>
           <input type="text" id="chk-notes" oninput="refreshOrderPreview()" placeholder="مثال: التوصيل عبر مكتب الشحن أو الاتصال قبل الوصول..." class="w-full bg-white border border-charcoal/15 rounded-xl px-3.5 py-2 text-xs font-medium focus:outline-none focus:border-brandgreen"/>
         </div>
 
-        <!-- Financial Summary Strip (Total / Paid / Remaining Unpaid Balance) -->
-        <div class="grid grid-cols-3 gap-2.5 bg-pedestal rounded-2xl p-3.5 border border-charcoal/10">
-          <div class="bg-white rounded-xl p-2.5">
-            <span id="chk-sum-total-lbl" class="text-[10px] font-bold text-charcoal/60 block">السعر الإجمالي</span>
-            <strong id="chk-sum-total" class="font-display font-black text-sm sm:text-base text-charcoal">500 دج</strong>
-          </div>
-          <div class="bg-white rounded-xl p-2.5">
-            <span id="chk-sum-paid-lbl" class="text-[10px] font-bold text-charcoal/60 block">المبلغ المدفوع</span>
-            <strong id="chk-sum-paid" class="font-display font-black text-sm sm:text-base text-brandgreen">0 دج</strong>
-          </div>
-          <div class="bg-white rounded-xl p-2.5">
-            <span id="chk-sum-rem-lbl" class="text-[10px] font-bold text-charcoal/60 block">المبلغ المتبقي</span>
-            <strong id="chk-sum-rem" class="font-display font-black text-sm sm:text-base text-charcoal">500 دج</strong>
-          </div>
+        <!-- السعر النهائي: يحسبه الموقع تلقائيًا -->
+        <div class="bg-charcoal text-white rounded-2xl p-4 flex items-center justify-between gap-3">
+          <span id="chk-sum-total-lbl" class="text-xs font-bold opacity-80">السعر الإجمالي</span>
+          <strong id="chk-sum-total" class="font-display font-black text-2xl text-limearrow">0 دج</strong>
         </div>
 
         <!-- Structured Message Preview -->
@@ -561,7 +566,7 @@
     // MERCHANT CONFIGURATION (Update WhatsApp Number in international format without '+')
     // Example for Algeria: '213550000000'
     // =====================================================================
-    const MERCHANT_WHATSAPP_PHONE = '213557053130'; // ضع رقم واتساب المتجر هنا بالصيغة الدولية دون + (مثال: 213XXXXXXXXX)
+    const MERCHANT_WHATSAPP_PHONE = ''; // ضع رقم واتساب المتجر هنا بالصيغة الدولية دون + (مثال: 213XXXXXXXXX)
         let SITE_SETTINGS = {};
     const MERCHANT_BRAND_NAME = "BOÎTE D'EMBALLAGE";
 
@@ -647,7 +652,8 @@
         chkSerialLabel: 'الرقم التسلسلي للطلبية',
         chkLblName: 'الاسم الكامل / اسم الشركة *',
         chkLblPhone: 'رقم الهاتف *',
-        chkLblWilaya: 'الولاية والعنوان بالتفصيل *',
+        chkLblWilaya: 'الولاية *',
+        chkLblAddress: 'العنوان الكامل (البلدية، الحي، الشارع) *',
         chkLblPaid: 'المبلغ المدفوع / التسبيق (اختياري - دج)',
         chkLblNotes: 'ملاحظات إضافية للشحن أو الطباعة',
         chkSumTotalLbl: 'السعر الإجمالي',
@@ -667,7 +673,8 @@
         waBuyerSection: 'معلومات المشتري',
         waName: 'الاسم',
         waPhone: 'الهاتف',
-        waAddress: 'الولاية والعنوان',
+        waWilaya: 'الولاية',
+        waAddress: 'العنوان',
         waItemsSection: 'تفاصيل الطلبية',
         waFinanceSection: 'الحساب المالي',
         waTotal: 'السعر الإجمالي',
@@ -750,7 +757,8 @@
         chkSerialLabel: 'NUMÉRO DE SÉRIE COMMANDE',
         chkLblName: 'Nom complet / Entreprise *',
         chkLblPhone: 'Numéro de téléphone *',
-        chkLblWilaya: 'Wilaya & adresse détaillée *',
+        chkLblWilaya: 'Wilaya *',
+        chkLblAddress: 'Adresse complète (commune, quartier, rue) *',
         chkLblPaid: 'Montant payé / Avance (optionnel - DZD)',
         chkLblNotes: 'Notes de livraison ou impression',
         chkSumTotalLbl: 'Prix total',
@@ -770,7 +778,8 @@
         waBuyerSection: 'INFOS ACHETEUR',
         waName: 'Nom',
         waPhone: 'Téléphone',
-        waAddress: 'Wilaya / Adresse',
+        waWilaya: 'Wilaya',
+        waAddress: 'Adresse',
         waItemsSection: 'ARTICLES COMMANDÉS',
         waFinanceSection: 'RÉCAPITULATIF FINANCIER',
         waTotal: 'Total commande',
@@ -813,10 +822,7 @@
     function getCartTotals() {
       const totalUnits = cart.reduce((sum, item) => sum + item.qty, 0);
       const totalAmount = cart.reduce((sum, item) => sum + (item.qty * item.unitPrice), 0);
-      const rawPaid = parseFloat(document.getElementById('chk-paid')?.value) || 0;
-      const paidAmount = Math.max(0, Math.min(totalAmount, rawPaid));
-      const remainingAmount = Math.max(0, totalAmount - paidAmount);
-      return { totalUnits, totalAmount, paidAmount, remainingAmount };
+      return { totalUnits, totalAmount, paidAmount: 0, remainingAmount: totalAmount };
     }
 
     function getItemDisplayInfo(item) {
@@ -833,6 +839,7 @@
       const buyerNameRaw = (document.getElementById('chk-name')?.value || '').trim();
       const buyerPhoneRaw = (document.getElementById('chk-phone')?.value || '').trim();
       const buyerWilayaRaw = (document.getElementById('chk-wilaya')?.value || '').trim();
+      const buyerAddressRaw = (document.getElementById('chk-address')?.value || '').trim();
       const notesRaw = (document.getElementById('chk-notes')?.value || '').trim();
 
       const items = cart.map(item => {
@@ -854,7 +861,8 @@
         buyer: {
           name: buyerNameRaw || t('defaultBuyerName'),
           phone: buyerPhoneRaw || t('defaultBuyerPhone'),
-          address: buyerWilayaRaw || t('defaultBuyerWilaya')
+          wilaya: buyerWilayaRaw || t('defaultBuyerWilaya'),
+          address: buyerAddressRaw || t('defaultBuyerWilaya')
         },
         items,
         summary: {
@@ -876,6 +884,7 @@
         `*${t('waBuyerSection')}:*`,
         `• ${t('waName')}: ${payload.buyer.name}`,
         `• ${t('waPhone')}: ${payload.buyer.phone}`,
+        `• ${t('waWilaya')}: ${payload.buyer.wilaya}`,
         `• ${t('waAddress')}: ${payload.buyer.address}`,
         '',
         `*${t('waItemsSection')}:*`
@@ -888,9 +897,7 @@
       lines.push(
         '',
         `*${t('waFinanceSection')}:*`,
-        `• ${t('waTotal')}: *${formatDZD(payload.summary.totalPriceDzd)}*`,
-        `• ${t('waPaid')}: *${formatDZD(payload.summary.paidAmountDzd)}*`,
-        `• ${t('waRemaining')}: *${formatDZD(payload.summary.remainingBalanceDzd)}*`
+        `• ${t('waTotal')}: *${formatDZD(payload.summary.totalPriceDzd)}*`
       );
 
       if (payload.notes) {
@@ -901,20 +908,15 @@
     }
 
     function refreshOrderPreview() {
-      const { totalAmount, paidAmount, remainingAmount } = getCartTotals();
+      const { totalAmount } = getCartTotals();
       const totalEl = document.getElementById('chk-sum-total');
-      const paidEl = document.getElementById('chk-sum-paid');
-      const remEl = document.getElementById('chk-sum-rem');
       const previewEl = document.getElementById('chk-message-preview');
 
-      if (!totalEl || !paidEl || !remEl || !previewEl) return;
+      if (!totalEl || !previewEl) return;
 
       totalEl.textContent = formatDZD(totalAmount);
-      paidEl.textContent = formatDZD(paidAmount);
-      remEl.textContent = formatDZD(remainingAmount);
-      remEl.className = remainingAmount === 0 && totalAmount > 0
-        ? 'font-display font-black text-sm sm:text-base text-brandgreen'
-        : 'font-display font-black text-sm sm:text-base text-charcoal';
+      const ct = document.getElementById('chk-confirm-text');
+      if (ct) ct.textContent = t('chkConfirmText') + ' • ' + formatDZD(totalAmount);
 
       const payload = buildOrderPayload();
       previewEl.textContent = buildWhatsAppMessage(payload);
@@ -1048,7 +1050,7 @@
       document.getElementById('cart-subtitle').textContent = t('cartSubtitle');
       document.getElementById('cart-boxes-label').textContent = t('cartBoxesLabel');
       document.getElementById('cart-total-label').textContent = t('cartTotalLabel');
-      document.getElementById('cart-checkout-btn').textContent = t('cartCheckoutBtn');
+      document.getElementById('cart-checkout-btn').textContent = t('cartCheckoutBtn') + ' • ' + formatDZD(cart.reduce((n, i) => n + i.qty * i.unitPrice, 0));
 
       // Checkout modal translations
       document.getElementById('chk-badge').textContent = t('chkBadge');
@@ -1057,15 +1059,13 @@
       document.getElementById('chk-lbl-name').textContent = t('chkLblName');
       document.getElementById('chk-lbl-phone').textContent = t('chkLblPhone');
       document.getElementById('chk-lbl-wilaya').textContent = t('chkLblWilaya');
-      document.getElementById('chk-lbl-paid').textContent = t('chkLblPaid');
+      document.getElementById('chk-lbl-address').textContent = t('chkLblAddress');
       document.getElementById('chk-lbl-notes').textContent = t('chkLblNotes');
       document.getElementById('chk-sum-total-lbl').textContent = t('chkSumTotalLbl');
-      document.getElementById('chk-sum-paid-lbl').textContent = t('chkSumPaidLbl');
-      document.getElementById('chk-sum-rem-lbl').textContent = t('chkSumRemLbl');
       document.getElementById('chk-preview-lbl').textContent = t('chkPreviewLbl');
       document.getElementById('chk-regen-btn').textContent = t('chkRegenBtn');
       document.getElementById('chk-copy-msg-btn').textContent = t('chkCopyMsgBtn');
-      document.getElementById('chk-confirm-text').textContent = t('chkConfirmText');
+      refreshOrderPreview();
     }
 
     // ===== المنتجات: تأتي من products.json الذي ينشره بوت تيليجرام (المتجر يبدأ فارغًا) =====
@@ -1083,12 +1083,19 @@
 
     const UI = {
       ar: { sale: 'تخفيض', fresh: 'جديد', all: 'الكل', save: 'وفّرت', pick: 'اللون / الشكل', dims: 'الأبعاد',
+            latest: 'وصل حديثًا', latestAll: 'عرض كل المنتجات ↓', byType: 'تسوّق حسب النوع', items: 'منتج',
             emptyTitle: 'المتجر يستعد لاستقبال منتجاته', emptySub: 'ستظهر هنا المنتجات فور إضافتها. عُد إلينا قريبًا أو تواصل معنا عبر واتساب.',
-            cats: { box: 'كراتين', roll: 'رولو', other: 'منتجات أخرى', sale: 'تخفيضات' } },
+            cats: { sale: 'تخفيضات' } },
       fr: { sale: 'Promo', fresh: 'Nouveau', all: 'Tout', save: 'Vous économisez', pick: 'Couleur / forme', dims: 'Dimensions',
+            latest: 'Nouveautés', latestAll: 'Voir tous les produits ↓', byType: 'Acheter par catégorie', items: 'produits',
             emptyTitle: 'La boutique se prépare', emptySub: 'Les produits apparaîtront ici dès leur ajout. Revenez bientôt ou contactez-nous sur WhatsApp.',
-            cats: { box: 'Cartons', roll: 'Rouleaux', other: 'Autres produits', sale: 'Promotions' } }
+            cats: { sale: 'Promotions' } }
     };
+
+    const LEGACY_CATS = { box: 'كراتين', roll: 'رولو', other: 'أخرى' };
+    const FR_CATS = { 'كراتين': 'Cartons', 'رولو': 'Rouleaux', 'أخرى': 'Autres' };
+    let CAT_ORDER = [];
+    const catLabel = c => (currentLang === 'fr' && FR_CATS[c]) || c;
 
     function normalizeProduct(p) {
       if (!p || !/^\w+$/.test(p.id || '')) return null;
@@ -1100,10 +1107,10 @@
         .map(v => ({ name: String(v.name).trim().slice(0, 40), image: imgUrl(v.image) }));
       const old = Number(p.oldPrice);
       const age = (Date.now() - new Date(String(p.date || '').slice(0, 10)).getTime()) / 864e5;
-      const category = p.category === 'box' || p.category === 'roll' ? p.category : 'other';
+      const category = LEGACY_CATS[p.category] || String(p.category || 'أخرى').trim().slice(0, 24) || 'أخرى';
       return {
         id: 'sp-' + p.id, category, name, dims: String(p.dims || '').trim().slice(0, 60), unitPrice: price,
-        oldPrice: old > price ? old : 0, images: images.map(imgUrl), variants, isNew: age >= 0 && age < 14, isRoll: category === 'roll'
+        oldPrice: old > price ? old : 0, images: images.map(imgUrl), variants, isNew: age >= 0 && age < 14, isRoll: category === 'رولو'
       };
     }
 
@@ -1112,6 +1119,7 @@
         .then(r => r.ok ? r.json() : {})
         .then(data => {
           SITE_SETTINGS = { whatsapp: String((data && data.whatsapp) || '').replace(/\D/g, '') };
+          CAT_ORDER = Array.isArray(data && data.categories) ? data.categories.map(c => LEGACY_CATS[c] || String(c)) : [];
           boxes.length = 0;
           ((data && data.products) || []).slice().reverse().forEach(p => { const b = normalizeProduct(p); if (b) boxes.push(b); });
           renderFeaturedCards();
@@ -1124,44 +1132,30 @@
       renderFeaturedCards();
     }
 
+    function selectCategory(enc) {
+      currentCategoryFilter = decodeURIComponent(enc);
+      renderFeaturedCards();
+      scrollToSection('featured-section');
+    }
+
     function pickCardVariant(boxId, i) {
       cardVariant[boxId] = i;
-      renderFeaturedCards();
+      renderHome();
     }
 
     function salePct(b) { return b.oldPrice ? Math.round((1 - b.unitPrice / b.oldPrice) * 100) : 0; }
 
-    function renderFeaturedCards() {
+    function productCard(b) {
       const u = UI[currentLang];
-      const grid = document.getElementById('featured-cards-grid');
-      const empty = document.getElementById('empty-store');
-      document.getElementById('empty-title').textContent = u.emptyTitle;
-      document.getElementById('empty-sub').textContent = u.emptySub;
-      empty.classList.toggle('hidden', boxes.length > 0);
-      grid.classList.toggle('hidden', boxes.length === 0);
-
-      const cats = ['box', 'roll', 'other'].filter(c => boxes.some(b => b.category === c));
-      const hasSale = boxes.some(b => b.oldPrice);
-      const keys = [...cats, ...(hasSale ? ['sale'] : [])];
-      if (currentCategoryFilter !== 'all' && !keys.includes(currentCategoryFilter)) currentCategoryFilter = 'all';
-      const count = k => k === 'all' ? boxes.length : k === 'sale' ? boxes.filter(b => b.oldPrice).length : boxes.filter(b => b.category === k).length;
-      const bar = document.getElementById('filter-bar');
-      bar.innerHTML = keys.length > 1 || hasSale ? ['all', ...keys].map(k => `
-        <button onclick="setCategoryFilter('${k}')" class="filter-tab text-xs font-bold px-3.5 py-1.5 rounded-full transition cursor-pointer ${currentCategoryFilter === k ? 'bg-charcoal text-white' : 'bg-white border border-charcoal/10 text-charcoal hover:bg-brandgreen-light'}">
-          ${k === 'all' ? u.all : u.cats[k]} <span class="opacity-60">${count(k)}</span>
-        </button>`).join('') : '';
-
-      const list = boxes.filter(b => currentCategoryFilter === 'all' || (currentCategoryFilter === 'sale' ? b.oldPrice : b.category === currentCategoryFilter));
-      grid.innerHTML = list.map(b => {
-        const vi = cardVariant[b.id] != null && b.variants[cardVariant[b.id]] ? cardVariant[b.id] : -1;
-        const shown = vi >= 0 ? b.variants[vi].image : b.images[0];
-        const wished = wishlist.has(b.id);
-        return `
-        <article onclick="openProductModal('${b.id}', ${vi >= 0 ? vi : 'undefined'})" class="group cursor-pointer select-none bg-white rounded-[22px] border border-charcoal/10 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
+      const vi = cardVariant[b.id] != null && b.variants[cardVariant[b.id]] ? cardVariant[b.id] : -1;
+      const shown = vi >= 0 ? b.variants[vi].image : b.images[0];
+      const wished = wishlist.has(b.id);
+      return `
+        <article onclick="openProductModal('${b.id}', ${vi >= 0 ? vi : 'undefined'})" class="group h-full cursor-pointer select-none bg-white rounded-[22px] border border-charcoal/10 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
           <div class="relative aspect-[4/5] bg-pedestal overflow-hidden">
             <img src="${esc(shown)}" alt="${esc(b.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.opacity=0"/>
             <div class="absolute top-2.5 start-2.5 flex flex-col gap-1.5 items-start">
-              ${b.oldPrice ? `<span class="bg-charcoal text-limearrow text-[10px] sm:text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow">${u.sale} \u2066-${salePct(b)}%\u2069</span>` : ''}
+              ${b.oldPrice ? `<span class="bg-charcoal text-limearrow text-[10px] sm:text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow">${u.sale} ⁦-${salePct(b)}%⁩</span>` : ''}
               ${b.isNew ? `<span class="bg-limearrow text-charcoal text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow">${u.fresh}</span>` : ''}
             </div>
             <button onclick="event.stopPropagation(); toggleWishlist('${b.id}')" class="absolute top-2.5 end-2.5 w-8 h-8 rounded-full bg-white/95 hover:bg-brandgreen-light flex items-center justify-center shadow transition cursor-pointer" aria-label="Wishlist">
@@ -1185,7 +1179,66 @@
             </div>
           </div>
         </article>`;
-      }).join('');
+    }
+
+    // الأنواع الموجودة فعلاً بترتيب التاجر
+    function activeCategories() {
+      const used = [...new Set(boxes.map(b => b.category))];
+      return [...CAT_ORDER.filter(c => used.includes(c)), ...used.filter(c => !CAT_ORDER.includes(c))];
+    }
+
+    function renderHome() {
+      const u = UI[currentLang];
+      const has = boxes.length > 0;
+      const latest = document.getElementById('latest-section');
+      const cats = document.getElementById('cats-section');
+      latest.classList.toggle('hidden', !has);
+      cats.classList.toggle('hidden', !has);
+      if (has) {
+        document.getElementById('latest-title').textContent = u.latest;
+        document.getElementById('latest-all').textContent = u.latestAll;
+        document.getElementById('cats-title').textContent = u.byType;
+        document.getElementById('latest-row').innerHTML = boxes.slice(0, 10).map(b =>
+          `<div class="snap-start shrink-0 w-[46vw] max-w-[220px] sm:w-[220px]">${productCard(b)}</div>`).join('');
+        document.getElementById('cats-row').innerHTML = activeCategories().map(c => {
+          const list = boxes.filter(b => b.category === c);
+          return `
+          <button onclick="selectCategory('${encodeURIComponent(c)}')" class="group flex flex-col items-center gap-2 w-[88px] sm:w-[104px] cursor-pointer">
+            <span class="block w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] rounded-full p-[3px] bg-gradient-to-tr from-brandgreen to-limearrow group-hover:scale-105 transition">
+              <img src="${esc(list[0].images[0])}" alt="" loading="lazy" class="w-full h-full rounded-full object-cover border-[3px] border-white bg-pedestal"/>
+            </span>
+            <span class="text-[12px] sm:text-[13px] font-extrabold text-charcoal leading-tight text-center"><bdi>${esc(catLabel(c))}</bdi></span>
+            <span class="text-[10px] text-charcoal/50 -mt-1.5">${list.length} ${u.items}</span>
+          </button>`;
+        }).join('');
+      }
+    }
+
+    function renderFeaturedCards() {
+      const u = UI[currentLang];
+      const grid = document.getElementById('featured-cards-grid');
+      const empty = document.getElementById('empty-store');
+      document.getElementById('empty-title').textContent = u.emptyTitle;
+      document.getElementById('empty-sub').textContent = u.emptySub;
+      empty.classList.toggle('hidden', boxes.length > 0);
+      grid.classList.toggle('hidden', boxes.length === 0);
+      document.getElementById('featured-section').classList.toggle('hidden', false);
+
+      const cats = activeCategories();
+      const hasSale = boxes.some(b => b.oldPrice);
+      const keys = [...cats, ...(hasSale ? ['\u0000sale'] : [])];
+      if (currentCategoryFilter !== 'all' && !keys.includes(currentCategoryFilter)) currentCategoryFilter = 'all';
+      const count = k => k === 'all' ? boxes.length : k === '\u0000sale' ? boxes.filter(b => b.oldPrice).length : boxes.filter(b => b.category === k).length;
+      const label = k => k === 'all' ? u.all : k === '\u0000sale' ? u.cats.sale : catLabel(k);
+      const bar = document.getElementById('filter-bar');
+      bar.innerHTML = keys.length > 1 || hasSale ? ['all', ...keys].map(k => `
+        <button onclick="setCategoryFilter(decodeURIComponent('${encodeURIComponent(k)}'))" class="filter-tab text-xs font-bold px-3.5 py-1.5 rounded-full transition cursor-pointer ${currentCategoryFilter === k ? 'bg-charcoal text-white' : 'bg-white border border-charcoal/10 text-charcoal hover:bg-brandgreen-light'}">
+          <bdi>${esc(label(k))}</bdi> <span class="opacity-60">${count(k)}</span>
+        </button>`).join('') : '';
+
+      const list = boxes.filter(b => currentCategoryFilter === 'all' || (currentCategoryFilter === '\u0000sale' ? b.oldPrice : b.category === currentCategoryFilter));
+      grid.innerHTML = list.map(productCard).join('');
+      renderHome();
     }
 
     function toggleWishlist(boxId) {
@@ -1237,7 +1290,7 @@
           </div>
           <div class="flex flex-col gap-4">
             <div>
-              <span class="inline-block bg-brandgreen-light text-brandgreen-dark text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-2">${u.cats[box.category]}</span>
+              <span class="inline-block bg-brandgreen-light text-brandgreen-dark text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-2"><bdi>${esc(catLabel(box.category))}</bdi></span>
               <h3 class="font-display font-black text-xl sm:text-2xl text-charcoal leading-snug pe-8"><bdi>${esc(box.name)}</bdi></h3>
               ${box.dims ? `<div class="text-xs text-charcoal/60 mt-1">${u.dims}: <span dir="ltr" class="inline-block font-bold text-charcoal/80">${esc(box.dims)}</span></div>` : ''}
             </div>
@@ -1319,6 +1372,16 @@
 
       totalBoxesEl.textContent = `${totalUnits.toLocaleString()} ${t('itemUnitWord')}`;
       totalAmountEl.textContent = formatDZD(totalAmount);
+      document.getElementById('cart-checkout-btn').textContent = t('cartCheckoutBtn') + ' • ' + formatDZD(totalAmount);
+      const fc = document.getElementById('float-cart');
+      const prevUnits = Number(fc.dataset.units || 0);
+      fc.classList.toggle('hidden', totalUnits === 0);
+      fc.classList.toggle('flex', totalUnits > 0);
+      document.getElementById('float-cart-count').textContent = totalUnits;
+      document.getElementById('float-cart-label').textContent = t('navCart');
+      document.getElementById('float-cart-total').textContent = formatDZD(totalAmount);
+      if (totalUnits > prevUnits) { fc.classList.remove('cart-bump'); void fc.offsetWidth; fc.classList.add('cart-bump'); }
+      fc.dataset.units = totalUnits;
 
       const pct = Math.min(100, Math.round((totalAmount / FREE_SHIPPING_THRESHOLD) * 100));
       shipPct.textContent = `${pct}%`;
@@ -1415,5 +1478,15 @@
       updateCartUI();
     });
   </script>
+
+  <!-- سلة عائمة تبقى ظاهرة أثناء التصفح -->
+  <button id="float-cart" onclick="toggleCart(true)" aria-label="Cart" class="hidden fixed z-40 bottom-4 end-4 sm:bottom-6 sm:end-6 items-center gap-3 bg-charcoal text-white rounded-full shadow-2xl ps-4 pe-5 py-3 cursor-pointer hover:bg-brandgreen transition">
+    <span class="relative">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l3-8H5.4M7 13L5.4 5M7 13l-2.3 2.3a1 1 0 00.7 1.7H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+      <span id="float-cart-count" class="absolute -top-2 -end-2 bg-limearrow text-charcoal text-[10px] font-black min-w-[20px] h-5 px-1 rounded-full grid place-items-center">0</span>
+    </span>
+    <span class="leading-tight text-start"><span id="float-cart-label" class="block text-[10px] opacity-80"></span><span id="float-cart-total" class="block text-sm font-black text-limearrow"></span></span>
+  </button>
+  <style>@keyframes cartbump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}.cart-bump{animation:cartbump .45s ease}</style>
 </body>
 </html>
